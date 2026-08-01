@@ -2,7 +2,6 @@ export type Presente = {
   id: string;
   titulo: string;
   descricao: string | null;
-  emoji: string | null;
   imagem_url: string | null;
   valor_sugerido: number;
   categoria: string | null;

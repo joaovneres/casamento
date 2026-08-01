@@ -25,13 +25,11 @@ create table if not exists public.presentes (
   id uuid primary key default gen_random_uuid(),
   titulo text not null,
   descricao text,
-  emoji text,
   imagem_url text,
   valor_sugerido numeric(10,2) not null default 0,
   categoria text,
   ordem int not null default 0,
   ativo boolean not null default true,
-  grupo text,                                    -- agrupa "partes" de um presente caro
   valor_fixo boolean not null default true,      -- false = cota livre (convidado escolhe o valor)
   presenteado boolean not null default false     -- simbólico: item já presenteado
 );
@@ -102,15 +100,15 @@ create policy update_pr_auth on public.presentes_recebidos
 
 -- ---------- Seed de presentes (MOCK) ----------
 delete from public.presentes;
-insert into public.presentes (titulo, descricao, emoji, valor_sugerido, categoria, ordem) values
-  ('Cota Lua de Mel', 'Ajude o casal a viver uma lua de mel inesquecível ✈️', '✈️', 200.00, 'Lua de Mel', 1),
-  ('Jantar Romântico', 'Um jantar especial à luz de velas durante a viagem', '🍷', 150.00, 'Lua de Mel', 2),
-  ('Passeio de Barco', 'Um passeio ao pôr do sol para os dois', '⛵', 120.00, 'Lua de Mel', 3),
-  ('Jogo de Panelas', 'Para os primeiros jantares em casa', '🍳', 300.00, 'Casa Nova', 4),
-  ('Cafeteira', 'Para os cafés da manhã do casal', '☕', 250.00, 'Casa Nova', 5),
-  ('Jogo de Cama Casal', 'Conforto para o novo lar', '🛏️', 180.00, 'Casa Nova', 6),
-  ('Aparelho de Jantar', 'Louças para receber os amigos', '🍽️', 350.00, 'Casa Nova', 7),
-  ('Cota Livre - Carinho', 'Contribua com o valor que quiser, do fundo do coração 💜', '💜', 100.00, 'Especial', 8);
+insert into public.presentes (titulo, descricao, valor_sugerido, categoria, ordem) values
+  ('Cota Lua de Mel', 'Ajude o casal a viver uma lua de mel inesquecível ✈️', 200.00, 'Lua de Mel', 1),
+  ('Jantar Romântico', 'Um jantar especial à luz de velas durante a viagem', 150.00, 'Lua de Mel', 2),
+  ('Passeio de Barco', 'Um passeio ao pôr do sol para os dois', 120.00, 'Lua de Mel', 3),
+  ('Jogo de Panelas', 'Para os primeiros jantares em casa', 300.00, 'Casa Nova', 4),
+  ('Cafeteira', 'Para os cafés da manhã do casal', 250.00, 'Casa Nova', 5),
+  ('Jogo de Cama Casal', 'Conforto para o novo lar', 180.00, 'Casa Nova', 6),
+  ('Aparelho de Jantar', 'Louças para receber os amigos', 350.00, 'Casa Nova', 7),
+  ('Cota Livre - Carinho', 'Contribua com o valor que quiser, do fundo do coração 💜', 100.00, 'Especial', 8);
 
 -- A cota livre é o único item com valor escolhido pelo convidado.
 update public.presentes set valor_fixo = false where categoria = 'Especial';
