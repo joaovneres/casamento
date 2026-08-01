@@ -1,18 +1,10 @@
 -- =====================================================================
 --  Schema do site de casamento Geovana & João
---  Tabelas: confirmacoes, recados, presentes, presentes_recebidos
+--  Tabelas: recados, presentes, presentes_recebidos
+--  A confirmação de presença (convites/convidados + RPC) está em convites.sql.
 -- =====================================================================
 
 -- ---------- Tabelas ----------
-create table if not exists public.confirmacoes (
-  id uuid primary key default gen_random_uuid(),
-  nome text not null,
-  vai_comparecer boolean not null default true,
-  qtd_acompanhantes int not null default 0,
-  mensagem text,
-  criado_em timestamptz not null default now()
-);
-
 create table if not exists public.recados (
   id uuid primary key default gen_random_uuid(),
   nome text not null,
@@ -46,18 +38,9 @@ create table if not exists public.presentes_recebidos (
 );
 
 -- ---------- RLS ----------
-alter table public.confirmacoes enable row level security;
 alter table public.recados enable row level security;
 alter table public.presentes enable row level security;
 alter table public.presentes_recebidos enable row level security;
-
--- confirmacoes: qualquer um confirma; só admin (autenticado) lê
-drop policy if exists insert_conf_public on public.confirmacoes;
-create policy insert_conf_public on public.confirmacoes
-  for insert to anon, authenticated with check (true);
-drop policy if exists select_conf_auth on public.confirmacoes;
-create policy select_conf_auth on public.confirmacoes
-  for select to authenticated using (true);
 
 -- recados: qualquer um envia; público lê os aprovados; admin lê/edita todos
 drop policy if exists insert_recado_public on public.recados;
@@ -98,17 +81,6 @@ drop policy if exists update_pr_auth on public.presentes_recebidos;
 create policy update_pr_auth on public.presentes_recebidos
   for update to authenticated using (true) with check (true);
 
--- ---------- Seed de presentes (MOCK) ----------
-delete from public.presentes;
-insert into public.presentes (titulo, descricao, valor_sugerido, categoria, ordem) values
-  ('Cota Lua de Mel', 'Ajude o casal a viver uma lua de mel inesquecível ✈️', 200.00, 'Lua de Mel', 1),
-  ('Jantar Romântico', 'Um jantar especial à luz de velas durante a viagem', 150.00, 'Lua de Mel', 2),
-  ('Passeio de Barco', 'Um passeio ao pôr do sol para os dois', 120.00, 'Lua de Mel', 3),
-  ('Jogo de Panelas', 'Para os primeiros jantares em casa', 300.00, 'Casa Nova', 4),
-  ('Cafeteira', 'Para os cafés da manhã do casal', 250.00, 'Casa Nova', 5),
-  ('Jogo de Cama Casal', 'Conforto para o novo lar', 180.00, 'Casa Nova', 6),
-  ('Aparelho de Jantar', 'Louças para receber os amigos', 350.00, 'Casa Nova', 7),
-  ('Cota Livre - Carinho', 'Contribua com o valor que quiser, do fundo do coração 💜', 100.00, 'Especial', 8);
-
--- A cota livre é o único item com valor escolhido pelo convidado.
-update public.presentes set valor_fixo = false where categoria = 'Especial';
+-- Sem seed de dados aqui — a estrutura fica separada dos dados.
+-- Confirmação por código: ver convites.sql. Reset de dados: ver limpar-dados.sql.
+-- Presentes de exemplo (opcional): ver seed-exemplos.sql.
