@@ -52,7 +52,6 @@ export function AdminPresentes() {
       descricao: "",
       imagem_url: null,
       categoria: null,
-      grupo: null,
       valor_sugerido: 100,
       valor_fixo: true,
       presenteado: false,
@@ -68,9 +67,8 @@ export function AdminPresentes() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/60">
-          Edite cada campo e clique em <b>Salvar</b>. Use o mesmo <b>Grupo</b> em vários itens para
-          dividir um presente caro em partes. <b>Valor travado</b> desmarcado = cota livre (o
-          convidado escolhe o valor).
+          Edite cada campo e clique em <b>Salvar</b>. <b>Valor travado</b> desmarcado = cota livre (o
+          convidado escolhe o valor que quiser).
         </p>
         <button
           onClick={adicionar}
@@ -100,18 +98,10 @@ export function AdminPresentes() {
                   className={inp}
                 />
               </Campo>
-              <Campo label="Categoria" className="sm:col-span-3">
+              <Campo label="Categoria" className="sm:col-span-6">
                 <input
                   value={p.categoria ?? ""}
                   onChange={(e) => setCampo(p.id, "categoria", e.target.value || null)}
-                  className={inp}
-                />
-              </Campo>
-              <Campo label="Grupo (dividir em partes)" className="sm:col-span-3">
-                <input
-                  value={p.grupo ?? ""}
-                  placeholder="ex.: Cafeteira"
-                  onChange={(e) => setCampo(p.id, "grupo", e.target.value || null)}
                   className={inp}
                 />
               </Campo>

@@ -2,28 +2,6 @@
 import { brl, type Presente } from "@/lib/types";
 import { Botao } from "./ui";
 
-export type Bloco = { ordem: number; grupo?: string; partes: Presente[] };
-
-// Monta a ordem de exibição: partes de um mesmo "grupo" viram um bloco só;
-// itens sem grupo continuam avulsos. Preserva a ordem geral (menor "ordem").
-export function montarBlocos(presentes: Presente[]): Bloco[] {
-  const gruposMap = new Map<string, Presente[]>();
-  const lista: Bloco[] = [];
-  for (const p of presentes) {
-    if (p.grupo) {
-      if (!gruposMap.has(p.grupo)) {
-        const partes: Presente[] = [];
-        gruposMap.set(p.grupo, partes);
-        lista.push({ ordem: p.ordem, grupo: p.grupo, partes });
-      }
-      gruposMap.get(p.grupo)!.push(p);
-    } else {
-      lista.push({ ordem: p.ordem, partes: [p] });
-    }
-  }
-  return lista.sort((a, b) => a.ordem - b.ordem);
-}
-
 // Ícone padrão de presente (caixinha com laço), no estilo do convite.
 export function IconePresenteDefault({ className = "h-8 w-8" }: { className?: string }) {
   return (
@@ -75,7 +53,7 @@ export function SeloPresenteado({ className = "" }: { className?: string }) {
   );
 }
 
-// ---------- Card de item avulso ----------
+// ---------- Card de presente ----------
 export function CardPresente({
   p,
   onPresentear,
@@ -108,77 +86,6 @@ export function CardPresente({
           Presentear
         </Botao>
       )}
-    </div>
-  );
-}
-
-// ---------- Card de grupo (presente dividido em partes) ----------
-export function CardGrupo({
-  grupo,
-  partes,
-  onPresentear,
-}: {
-  grupo: string;
-  partes: Presente[];
-  onPresentear: (p: Presente) => void;
-}) {
-  const total = partes.length;
-  const dados = partes.filter((p) => p.presenteado).length;
-  const imagem = partes.find((p) => p.imagem_url)?.imagem_url ?? null;
-  const categoria = partes.find((p) => p.categoria)?.categoria;
-
-  return (
-    <div className="flex h-full flex-col rounded-3xl border border-lavanda/25 bg-white/80 p-6 shadow-sm sm:col-span-2">
-      <div className="flex items-center gap-4">
-        <MidiaPresente src={imagem} alt={grupo} className="h-16 w-16 shrink-0" />
-        <div className="text-left">
-          {categoria && <span className="eyebrow text-[9px] text-salvia-escuro">{categoria}</span>}
-          <h3 className="font-[family-name:var(--font-titulo)] text-lg text-tinta">{grupo}</h3>
-          <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/60">
-            Um presente em partes — escolha uma cota. {dados} de {total} já presenteadas 💜
-          </p>
-        </div>
-      </div>
-
-      {/* barra de progresso */}
-      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-lavanda/20">
-        <div
-          className="h-full rounded-full bg-ameixa transition-all"
-          style={{ width: `${total ? (dados / total) * 100 : 0}%` }}
-        />
-      </div>
-
-      <ul className="mt-4 divide-y divide-lavanda/15">
-        {partes.map((p) => (
-          <li key={p.id} className="flex items-center justify-between gap-3 py-3">
-            <div className="min-w-0 text-left">
-              <p className="truncate font-[family-name:var(--font-corpo)] text-base text-tinta">
-                {p.titulo}
-              </p>
-              {p.descricao && (
-                <p className="truncate font-[family-name:var(--font-corpo)] text-sm text-tinta/55">
-                  {p.descricao}
-                </p>
-              )}
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="font-[family-name:var(--font-titulo)] text-base text-ameixa">
-                {brl(p.valor_sugerido)}
-              </span>
-              {p.presenteado ? (
-                <SeloPresenteado />
-              ) : (
-                <button
-                  onClick={() => onPresentear(p)}
-                  className="eyebrow shrink-0 rounded-full bg-ameixa px-4 py-2 text-[10px] text-offwhite transition hover:bg-[#5a3560]"
-                >
-                  Presentear
-                </button>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

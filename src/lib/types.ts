@@ -8,8 +8,6 @@ export type Presente = {
   categoria: string | null;
   ordem: number;
   ativo: boolean;
-  // Agrupa "partes" de um mesmo presente caro (ex.: cafeteira → válvula, jato de ar…). Null = item avulso.
-  grupo: string | null;
   // false = o convidado escolhe o valor e gera o QR (cota livre). true = valor travado.
   valor_fixo: boolean;
   // Simbólico: item já foi presenteado. Hoje marcado na conferência do PIX no /admin.
