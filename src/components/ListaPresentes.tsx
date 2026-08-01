@@ -1,26 +1,14 @@
 "use client";
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { useState } from "react";
 import type { Presente } from "@/lib/types";
+import { useFetch } from "@/hooks/useFetch";
+import { listarPresentesAtivos } from "@/lib/api/presentes";
 import { PixModal } from "./PixModal";
 import { CardPresente } from "./presenteCards";
 
 export function ListaPresentes() {
-  const [presentes, setPresentes] = useState<Presente[]>([]);
-  const [carregando, setCarregando] = useState(true);
+  const { data: presentes, carregando } = useFetch(listarPresentesAtivos);
   const [selecionado, setSelecionado] = useState<Presente | null>(null);
-
-  useEffect(() => {
-    supabase
-      .from("presentes")
-      .select("*")
-      .eq("ativo", true)
-      .order("ordem", { ascending: true })
-      .then(({ data }) => {
-        setPresentes((data as Presente[]) ?? []);
-        setCarregando(false);
-      });
-  }, []);
 
   if (carregando) {
     return (
@@ -33,7 +21,7 @@ export function ListaPresentes() {
   return (
     <>
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-        {presentes.map((p) => (
+        {(presentes ?? []).map((p) => (
           <CardPresente key={p.id} p={p} onPresentear={setSelecionado} />
         ))}
       </div>

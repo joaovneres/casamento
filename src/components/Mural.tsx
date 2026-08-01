@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { supabase } from "@/lib/supabaseClient";
 import type { Recado } from "@/lib/types";
+import { useFetch } from "@/hooks/useFetch";
+import { listarRecadosAprovados } from "@/lib/api/recados";
 import { Secao, TituloSecao } from "./ui";
 import { FormRecado } from "./FormRecado";
 import { CardRecado } from "./recadoCards";
@@ -10,23 +11,9 @@ import { RecadoModal } from "./RecadoModal";
 import { IconeSeta } from "./presenteCards";
 
 export function Mural() {
-  const [recados, setRecados] = useState<Recado[]>([]);
-  const [carregando, setCarregando] = useState(true);
+  const { data, carregando } = useFetch(listarRecadosAprovados);
   const [selecionado, setSelecionado] = useState<Recado | null>(null);
-
-  async function carregar() {
-    const { data } = await supabase
-      .from("recados")
-      .select("*")
-      .eq("aprovado", true)
-      .order("criado_em", { ascending: false });
-    setRecados((data as Recado[]) ?? []);
-    setCarregando(false);
-  }
-
-  useEffect(() => {
-    carregar();
-  }, []);
+  const recados = data ?? [];
 
   // Preview do carrossel: 5 recados, depois "ver o mural completo".
   const preview = recados.slice(0, 5);

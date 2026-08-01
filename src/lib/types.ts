@@ -31,6 +31,22 @@ export type Confirmacao = {
   criado_em: string;
 };
 
+export type Convidado = {
+  id: string;
+  nome: string;
+  confirmado: boolean | null; // null = pendente | true = vai | false = não vai
+  respondido_em?: string | null;
+  ordem?: number;
+};
+
+export type Convite = {
+  id: string;
+  codigo: string;
+  rotulo: string | null;
+  criado_em?: string;
+  convidados: Convidado[];
+};
+
 export type PresenteRecebido = {
   id: string;
   presente_id: string | null;

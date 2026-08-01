@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { enviarRecado } from "@/lib/api/recados";
 import { Botao } from "./ui";
 
 export function FormRecado({ onEnviado }: { onEnviado?: () => void }) {
@@ -12,9 +12,7 @@ export function FormRecado({ onEnviado }: { onEnviado?: () => void }) {
     e.preventDefault();
     if (!nome.trim() || !mensagem.trim()) return;
     setStatus("enviando");
-    const { error } = await supabase
-      .from("recados")
-      .insert({ nome: nome.trim(), mensagem: mensagem.trim() });
+    const { error } = await enviarRecado(nome, mensagem);
     if (error) {
       setStatus("erro");
     } else {

@@ -1,7 +1,12 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
 import type { Presente } from "@/lib/types";
+import {
+  atualizarPresente,
+  criarPresente,
+  excluirPresente,
+  listarPresentes,
+} from "@/lib/api/presentes";
 import { MidiaPresente } from "./presenteCards";
 
 // Campos editáveis de um presente (id fica de fora).
@@ -13,11 +18,7 @@ export function AdminPresentes() {
   const [carregando, setCarregando] = useState(true);
 
   const carregar = useCallback(async () => {
-    const { data } = await supabase
-      .from("presentes")
-      .select("*")
-      .order("ordem", { ascending: true });
-    setLista((data as Presente[]) ?? []);
+    setLista(await listarPresentes());
     setCarregando(false);
   }, []);
 
@@ -32,22 +33,19 @@ export function AdminPresentes() {
   async function salvar(p: Presente) {
     setSalvandoId(p.id);
     const { id, ...campos } = p;
-    await supabase
-      .from("presentes")
-      .update({ ...campos, valor_sugerido: Number(campos.valor_sugerido) || 0 })
-      .eq("id", id);
+    await atualizarPresente(id, { ...campos, valor_sugerido: Number(campos.valor_sugerido) || 0 });
     setSalvandoId(null);
   }
 
   async function excluir(p: Presente) {
     if (!confirm(`Excluir "${p.titulo}"? Essa ação não pode ser desfeita.`)) return;
-    await supabase.from("presentes").delete().eq("id", p.id);
+    await excluirPresente(p.id);
     carregar();
   }
 
   async function adicionar() {
     const proximaOrdem = Math.max(0, ...lista.map((p) => p.ordem)) + 1;
-    await supabase.from("presentes").insert({
+    await criarPresente({
       titulo: "Novo presente",
       descricao: "",
       imagem_url: null,

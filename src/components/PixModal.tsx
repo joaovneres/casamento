@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { site } from "@/lib/site";
 import { gerarPixCopiaECola } from "@/lib/pix";
-import { supabase } from "@/lib/supabaseClient";
+import { registrarPresente } from "@/lib/api/presentes";
 import { brl, type Presente } from "@/lib/types";
 import { Botao } from "./ui";
 import { MidiaPresente } from "./presenteCards";
@@ -56,7 +56,7 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
 
   async function registrar() {
     setStatus("enviando");
-    const { error } = await supabase.from("presentes_recebidos").insert({
+    const { error } = await registrarPresente({
       presente_id: presente.id,
       presente_titulo: presente.titulo,
       nome_convidado: nome.trim() || "Anônimo",

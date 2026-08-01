@@ -1,26 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { useState } from "react";
 import type { Recado } from "@/lib/types";
+import { useFetch } from "@/hooks/useFetch";
+import { listarRecadosAprovados } from "@/lib/api/recados";
 import { CardRecado } from "./recadoCards";
 import { RecadoModal } from "./RecadoModal";
 
 export function ListaRecados() {
-  const [recados, setRecados] = useState<Recado[]>([]);
-  const [carregando, setCarregando] = useState(true);
+  const { data, carregando } = useFetch(listarRecadosAprovados);
   const [selecionado, setSelecionado] = useState<Recado | null>(null);
-
-  useEffect(() => {
-    supabase
-      .from("recados")
-      .select("*")
-      .eq("aprovado", true)
-      .order("criado_em", { ascending: false })
-      .then(({ data }) => {
-        setRecados((data as Recado[]) ?? []);
-        setCarregando(false);
-      });
-  }, []);
+  const recados = data ?? [];
 
   if (carregando) {
     return (
@@ -42,19 +31,11 @@ export function ListaRecados() {
     <>
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {recados.map((r) => (
-          <CardRecado
-            key={r.id}
-            r={r}
-            truncar
-            onClick={() => setSelecionado(r)}
-            className="h-full"
-          />
+          <CardRecado key={r.id} r={r} truncar onClick={() => setSelecionado(r)} className="h-full" />
         ))}
       </div>
 
-      {selecionado && (
-        <RecadoModal recado={selecionado} onClose={() => setSelecionado(null)} />
-      )}
+      {selecionado && <RecadoModal recado={selecionado} onClose={() => setSelecionado(null)} />}
     </>
   );
 }

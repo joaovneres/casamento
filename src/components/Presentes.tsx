@@ -1,28 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { supabase } from "@/lib/supabaseClient";
 import type { Presente } from "@/lib/types";
+import { useFetch } from "@/hooks/useFetch";
+import { listarPresentesAtivos } from "@/lib/api/presentes";
 import { Secao, TituloSecao } from "./ui";
 import { PixModal } from "./PixModal";
 import { CardPresente, IconeSeta } from "./presenteCards";
 
 export function Presentes() {
-  const [presentes, setPresentes] = useState<Presente[]>([]);
-  const [carregando, setCarregando] = useState(true);
+  const { data, carregando } = useFetch(listarPresentesAtivos);
   const [selecionado, setSelecionado] = useState<Presente | null>(null);
-
-  useEffect(() => {
-    supabase
-      .from("presentes")
-      .select("*")
-      .eq("ativo", true)
-      .order("ordem", { ascending: true })
-      .then(({ data }) => {
-        setPresentes((data as Presente[]) ?? []);
-        setCarregando(false);
-      });
-  }, []);
+  const presentes = data ?? [];
 
   // Preview do carrossel: 4 presentes + a cota livre (valor livre) ao final, depois "ver lista completa".
   const cotaLivre = presentes.find((p) => p.valor_fixo === false);
