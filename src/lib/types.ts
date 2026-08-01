@@ -22,15 +22,6 @@ export type Recado = {
   criado_em: string;
 };
 
-export type Confirmacao = {
-  id: string;
-  nome: string;
-  vai_comparecer: boolean;
-  qtd_acompanhantes: number;
-  mensagem: string | null;
-  criado_em: string;
-};
-
 export type Convidado = {
   id: string;
   nome: string;

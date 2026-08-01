@@ -1,31 +1,35 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
-import { brl, type Confirmacao, type PresenteRecebido, type Recado } from "@/lib/types";
+import { brl, type Convite, type PresenteRecebido, type Recado } from "@/lib/types";
 import { AdminPresentes } from "@/components/AdminPresentes";
+import { AdminConvites } from "@/components/AdminConvites";
+import { conferirRecebido, listarPresentesRecebidos } from "@/lib/api/presentes";
+import { aprovarRecado as apiAprovarRecado, listarRecados } from "@/lib/api/recados";
+import { listarConvites } from "@/lib/api/convites";
 
-type Aba = "confirmacoes" | "presentes" | "lista" | "recados";
+type Aba = "convites" | "presentes" | "lista" | "recados";
 
 export default function Admin() {
   const [logado, setLogado] = useState<boolean | null>(null);
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
-  const [aba, setAba] = useState<Aba>("confirmacoes");
+  const [aba, setAba] = useState<Aba>("convites");
 
-  const [confs, setConfs] = useState<Confirmacao[]>([]);
+  const [convites, setConvites] = useState<Convite[]>([]);
   const [recebidos, setRecebidos] = useState<PresenteRecebido[]>([]);
   const [recados, setRecados] = useState<Recado[]>([]);
 
   const carregar = useCallback(async () => {
     const [c, p, r] = await Promise.all([
-      supabase.from("confirmacoes").select("*").order("criado_em", { ascending: false }),
-      supabase.from("presentes_recebidos").select("*").order("criado_em", { ascending: false }),
-      supabase.from("recados").select("*").order("criado_em", { ascending: false }),
+      listarConvites(),
+      listarPresentesRecebidos(),
+      listarRecados(),
     ]);
-    setConfs((c.data as Confirmacao[]) ?? []);
-    setRecebidos((p.data as PresenteRecebido[]) ?? []);
-    setRecados((r.data as Recado[]) ?? []);
+    setConvites(c);
+    setRecebidos(p);
+    setRecados(r);
   }, []);
 
   useEffect(() => {
@@ -49,24 +53,12 @@ export default function Admin() {
   }
 
   async function toggleConferido(pr: PresenteRecebido) {
-    const conferido = !pr.conferido;
-    await supabase.from("presentes_recebidos").update({ conferido }).eq("id", pr.id);
-
-    // Ao confirmar o PIX, marca o presente (de valor fixo) como "presenteado" no site.
-    // TODO: substituir esta confirmação manual por uma integração de pagamento PIX
-    //       (webhook do PSP) que aguarda o pagamento e marca presenteado automaticamente.
-    if (pr.presente_id) {
-      await supabase
-        .from("presentes")
-        .update({ presenteado: conferido })
-        .eq("id", pr.presente_id)
-        .eq("valor_fixo", true);
-    }
+    await conferirRecebido(pr, !pr.conferido);
     carregar();
   }
 
   async function aprovarRecado(r: Recado, aprovado: boolean) {
-    await supabase.from("recados").update({ aprovado }).eq("id", r.id);
+    await apiAprovarRecado(r.id, aprovado);
     carregar();
   }
 
@@ -105,13 +97,14 @@ export default function Admin() {
     );
   }
 
-  const totalConvidados = confs
-    .filter((c) => c.vai_comparecer)
-    .reduce((s, c) => s + 1 + c.qtd_acompanhantes, 0);
+  const totalConfirmados = convites.reduce(
+    (s, c) => s + c.convidados.filter((g) => g.confirmado === true).length,
+    0,
+  );
   const totalArrecadado = recebidos.reduce((s, r) => s + Number(r.valor), 0);
 
   const abas: { id: Aba; label: string; n: number }[] = [
-    { id: "confirmacoes", label: "Confirmações", n: confs.length },
+    { id: "convites", label: "Convites", n: convites.length },
     { id: "presentes", label: "Presentes recebidos", n: recebidos.length },
     { id: "lista", label: "Lista de presentes", n: 0 },
     { id: "recados", label: "Recados", n: recados.filter((r) => !r.aprovado).length },
@@ -131,12 +124,12 @@ export default function Admin() {
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <Card titulo="Confirmados (c/ acompanhantes)" valor={String(totalConvidados)} />
+          <Card titulo="Convidados confirmados" valor={String(totalConfirmados)} />
           <Card titulo="Presentes registrados" valor={String(recebidos.length)} />
           <Card titulo="Total em presentes" valor={brl(totalArrecadado)} />
         </div>
 
-        <div className="mt-8 flex gap-2 border-b border-lavanda/25">
+        <div className="mt-8 flex flex-wrap gap-2 border-b border-lavanda/25">
           {abas.map((a) => (
             <button
               key={a.id}
@@ -151,18 +144,7 @@ export default function Admin() {
         </div>
 
         <div className="mt-6">
-          {aba === "confirmacoes" && (
-            <Tabela
-              vazio="Nenhuma confirmação ainda."
-              linhas={confs.map((c) => [
-                c.nome,
-                c.vai_comparecer ? `Sim (+${c.qtd_acompanhantes})` : "Não",
-                c.mensagem ?? "—",
-                new Date(c.criado_em).toLocaleDateString("pt-BR"),
-              ])}
-              cabecalho={["Nome", "Comparece", "Recado", "Data"]}
-            />
-          )}
+          {aba === "convites" && <AdminConvites />}
 
           {aba === "presentes" && (
             <div className="overflow-x-auto rounded-2xl border border-lavanda/25 bg-white">
@@ -240,42 +222,6 @@ function Card({ titulo, valor }: { titulo: string; valor: string }) {
     <div className="rounded-2xl border border-lavanda/25 bg-white p-5">
       <p className="eyebrow text-[10px] text-tinta/50">{titulo}</p>
       <p className="mt-2 font-[family-name:var(--font-titulo)] text-2xl text-ameixa">{valor}</p>
-    </div>
-  );
-}
-
-function Tabela({
-  cabecalho,
-  linhas,
-  vazio,
-}: {
-  cabecalho: string[];
-  linhas: string[][];
-  vazio: string;
-}) {
-  return (
-    <div className="overflow-x-auto rounded-2xl border border-lavanda/25 bg-white">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-lavanda-suave text-tinta/70">
-          <tr>
-            {cabecalho.map((h) => (
-              <th key={h} className="px-4 py-3 font-medium">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.length === 0 && (
-            <tr><td colSpan={cabecalho.length} className="px-4 py-8 text-center text-tinta/40">{vazio}</td></tr>
-          )}
-          {linhas.map((l, i) => (
-            <tr key={i} className="border-t border-lavanda/15">
-              {l.map((cel, j) => (
-                <td key={j} className="px-4 py-3 text-tinta/80">{cel}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }
