@@ -1,0 +1,7 @@
+# Nunca enviar segredos nem arquivos de trabalho para a Vercel
+secrets
+src/assets/identidade
+scripts
+supabase
+.claude
+*.md

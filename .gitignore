@@ -1,0 +1,21 @@
+# Segredos e variáveis de ambiente — NUNCA versionar
+secrets/
+.env*
+*.pem
+
+# Dependências e build
+node_modules/
+.next/
+out/
+dist/
+
+# Deploy
+.vercel/
+
+# Ferramentas locais / artefatos de dev
+.claude/
+_shot*.mjs
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta 1 — identidade do casamento */
+  --color-lavanda: #c8a2c8;
+  --color-lavanda-claro: #e3cfe3;
+  --color-lavanda-suave: #f2e8f2;
+  --color-ameixa: #6b3f6e; /* lavanda escuro para texto/acento com contraste AA */
+  --color-salvia: #a8b99f;
+  --color-salvia-escuro: #7d9070;
+  --color-champanhe: #f7e7ce;
+  --color-offwhite: #faf6f0;
+  --color-perola: #f5f0e8;
+  --color-tinta: #3a3340; /* texto principal */
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+/* Tipografia um pouco maior no desktop (escala tudo que usa rem) */
+@media (min-width: 1024px) {
+  html {
+    font-size: 17.5px;
+  }
+}
+@media (min-width: 1440px) {
+  html {
+    font-size: 18.5px;
+  }
+}
+
+body {
+  background-color: var(--color-offwhite);
+  color: var(--color-tinta);
+  font-family: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Rótulos em caixa-alta, estilo convite */
+.eyebrow {
+  font-family: var(--font-titulo), serif;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-weight: 500;
+}
+
+/* Fundo floral suave reutilizável */
+.bg-vinheta {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(200, 162, 200, 0.16), transparent 70%),
+    radial-gradient(55% 45% at 100% 100%, rgba(168, 185, 159, 0.16), transparent 70%),
+    var(--color-offwhite);
+}
+
+@keyframes flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-flutua { animation: flutua 6s ease-in-out infinite; }
+
+@keyframes surge {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-surge { animation: surge 0.8s ease-out both; }
