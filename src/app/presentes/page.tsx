@@ -15,7 +15,7 @@ export default function PaginaPresentes() {
   return (
     <>
       <Nav />
-      <main className="pt-16">
+      <main className="pt-24">
         <Secao id="presentes" className="bg-lavanda-suave">
           <TituloSecao eyebrow="Nossa lista" titulo="Lista de Presentes" />
           <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">

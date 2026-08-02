@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
@@ -13,15 +14,22 @@ const links = [
 ];
 
 export function Nav() {
-  const [solid, setSolid] = useState(false);
+  const pathname = usePathname();
+  const naHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
   const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    // Só na home o nav começa transparente (sobre o Hero) e fica sólido ao rolar.
+    if (!naHome) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [naHome]);
+
+  // Fora da home, o nav é sempre sólido (senão a logo cruza o fundo da seção).
+  const solid = !naHome || scrolled;
 
   return (
     <header
