@@ -18,26 +18,32 @@ const coresEvitar = [
   { nome: "Verde Tiffany", cor: "#81d8d0" },
 ];
 
-function CoresParaEvitar() {
+function BlocoCores({
+  cores,
+  rodape,
+}: {
+  cores: { nome: string; cor: string }[];
+  rodape?: string;
+}) {
   return (
     <div>
       <p className="font-[family-name:var(--font-corpo)] text-base text-tinta">
-        Evite estas cores (dos noivos e da decoração):
+        Evite estas cores:
       </p>
-      <div className="mx-auto mt-3 grid max-w-[17rem] grid-cols-2 gap-x-4 gap-y-3">
-        {coresEvitar.map((c) => (
-          <div key={c.nome} className="flex items-center gap-2">
+      <div className="mx-auto mt-4 flex w-fit flex-col items-start gap-4">
+        {cores.map((c) => (
+          <div key={c.nome} className="flex items-center gap-3">
             <span
-              className="h-11 w-11 shrink-0 rounded-lg border border-tinta/20"
+              className="h-14 w-14 shrink-0 rounded-lg border border-tinta/20"
               style={{ backgroundColor: c.cor }}
             />
-            <span className="text-left text-[12px] leading-tight text-tinta/70">{c.nome}</span>
+            <span className="font-[family-name:var(--font-corpo)] text-lg text-tinta">{c.nome}</span>
           </div>
         ))}
       </div>
-      <p className="mt-4 font-[family-name:var(--font-corpo)] text-base text-tinta">
-        Se puderem, evitem o preto na camisa ou no vestido — na calça, sem problema.
-      </p>
+      {rodape && (
+        <p className="mt-4 font-[family-name:var(--font-corpo)] text-base text-tinta">{rodape}</p>
+      )}
     </div>
   );
 }
@@ -59,7 +65,12 @@ const itens: ItemManual[] = [
     titulo: "O que vestir",
     texto: "O traje é esporte fino — capriche no look! Toque para ver as cores a evitar.",
     dicas: [
-      <CoresParaEvitar key="cores" />,
+      <BlocoCores key="c1" cores={coresEvitar.slice(0, 2)} />,
+      <BlocoCores key="c2" cores={coresEvitar.slice(2, 4)} />,
+      <BlocoCores
+        key="c3"
+        cores={coresEvitar.slice(4)}
+      />,
     ],
   },
   {
@@ -99,7 +110,7 @@ const itens: ItemManual[] = [
       "O seu carinho já é o nosso maior presente. Se quiser nos abençoar além disso, temos a lista de presentes com contribuição via PIX.",
     dicas: [
       "A lista de presentes é apenas uma opção carinhosa, sem obrigação.",
-      "As cotas têm valor sugerido, mas você escolhe quanto contribuir — é só escolher um presente.",
+      "Os presentes têm valor sugerido, mas você escolhe quanto contribuir.",
       "O pagamento é via PIX, direto e simples, na seção “Presentes”.",
     ],
   },

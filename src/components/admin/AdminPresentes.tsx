@@ -65,8 +65,8 @@ export function AdminPresentes() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/60">
-          Edite cada campo e clique em <b>Salvar</b>. <b>Valor travado</b> desmarcado = cota livre (o
-          convidado escolhe o valor que quiser).
+          Edite cada campo e clique em <b>Salvar</b>. <b>Valor travado</b> desmarcado = presente livre
+          (o convidado escolhe o valor que quiser).
         </p>
         <button
           onClick={adicionar}

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `Lista de Presentes · ${site.casal}`,
-  description: `Lista de presentes do casamento de ${site.casal}. Escolha uma cota e contribua via PIX.`,
+  description: `Lista de presentes do casamento de ${site.casal}. Escolha um presente e contribua via PIX.`,
 };
 
 export default function PaginaPresentes() {
@@ -20,13 +20,13 @@ export default function PaginaPresentes() {
           <TituloSecao eyebrow="Nossa lista" titulo="Lista de Presentes" />
           <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
             Sua presença já é o nosso maior presente. Mas se quiser nos abençoar com um carinho, é só
-            escolher uma cota abaixo e contribuir via PIX. 
+            escolher um presente abaixo e contribuir via PIX.
           </p>
 
           <ListaPresentes />
 
           <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-lavanda/25 bg-white/60 p-6 text-center">
-            <p className="eyebrow text-[10px] text-ameixa/80">Prefere um presente físico?</p>
+            <p className="eyebrow text-[15px] text-ameixa/80">Prefere um presente físico?</p>
             <p className="mt-3 font-[family-name:var(--font-corpo)] text-lg leading-relaxed text-tinta/75">
               Se você deseja presentear os noivos com um item físico, ficaremos muito felizes! É só
               entrar em contato com {site.casal} para combinarmos os detalhes com todo o carinho.
