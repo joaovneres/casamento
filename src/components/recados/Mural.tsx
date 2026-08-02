@@ -23,7 +23,7 @@ export function Mural() {
       <TituloSecao eyebrow="Deixe seu carinho" titulo="Mural de Recados" />
       <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
         Escreva uma mensagem para os noivos! Depois de aprovada, ela aparece aqui no mural para
-        todos os convidados verem. 💜
+        todos os convidados verem. 
       </p>
 
       <FormRecado />

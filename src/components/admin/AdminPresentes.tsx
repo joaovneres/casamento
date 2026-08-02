@@ -145,7 +145,7 @@ export function AdminPresentes() {
                 onChange={(v) => setCampo(p.id, "valor_fixo", v)}
               />
               <Check
-                label="Presenteado 💜"
+                label="Presenteado "
                 checked={p.presenteado}
                 onChange={(v) => setCampo(p.id, "presenteado", v)}
               />

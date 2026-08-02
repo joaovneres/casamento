@@ -107,7 +107,7 @@ export default function Admin() {
     { id: "convites", label: "Convites", n: convites.length },
     { id: "presentes", label: "Presentes recebidos", n: recebidos.length },
     { id: "lista", label: "Lista de presentes", n: 0 },
-    { id: "recados", label: "Recados", n: recados.filter((r) => !r.aprovado).length },
+    { id: "recados", label: "Recados", n: recados.filter((r) => r.publico && !r.aprovado).length },
   ];
 
   return (
@@ -197,16 +197,29 @@ export default function Admin() {
                     <p className="font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80">
                       “{r.mensagem}”
                     </p>
-                    <p className="eyebrow mt-1 text-[10px] text-ameixa/80">— {r.nome}</p>
+                    <p className="eyebrow mt-1 text-[10px] text-ameixa/80">
+                      — {r.nome}
+                      {!r.publico && (
+                        <span className="ml-2 rounded-full bg-champanhe px-2 py-0.5 text-[9px] text-tinta/70">
+                          Privado
+                        </span>
+                      )}
+                    </p>
                   </div>
-                  <button
-                    onClick={() => aprovarRecado(r, !r.aprovado)}
-                    className={`eyebrow shrink-0 rounded-full px-4 py-2 text-[10px] ${
-                      r.aprovado ? "bg-salvia/40 text-salvia-escuro" : "bg-ameixa text-offwhite"
-                    }`}
-                  >
-                    {r.aprovado ? "Publicado ✓" : "Aprovar"}
-                  </button>
+                  {r.publico ? (
+                    <button
+                      onClick={() => aprovarRecado(r, !r.aprovado)}
+                      className={`eyebrow shrink-0 rounded-full px-4 py-2 text-[10px] ${
+                        r.aprovado ? "bg-salvia/40 text-salvia-escuro" : "bg-ameixa text-offwhite"
+                      }`}
+                    >
+                      {r.aprovado ? "Publicado ✓" : "Aprovar"}
+                    </button>
+                  ) : (
+                    <span className="eyebrow shrink-0 rounded-full bg-lavanda-suave px-4 py-2 text-[10px] text-tinta/50">
+                      Só p/ noivos
+                    </span>
+                  )}
                 </div>
               ))}
             </div>

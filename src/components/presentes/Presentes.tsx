@@ -23,7 +23,7 @@ export function Presentes() {
       <TituloSecao eyebrow="Nossa lista" titulo="Lista de Presentes" />
       <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
         Sua presença já é o nosso maior presente. Mas se quiser nos abençoar com um carinho, escolha
-        um presente — ou contribua com o valor que desejar — via PIX. 💜
+        um presente — ou contribua com o valor que desejar — via PIX. 
       </p>
 
       {carregando ? (

@@ -24,4 +24,4 @@ insert into public.presentes
 -- Cota livre: único item com valor escolhido pelo convidado.
 insert into public.presentes
   (titulo, descricao, valor_sugerido, categoria, valor_fixo, ordem) values
-  ('Cota Livre - Carinho', 'Contribua com o valor que quiser, do fundo do coração 💜', 100.00, 'Especial', false, 8);
+  ('Cota Livre - Carinho', 'Contribua com o valor que quiser, do fundo do coração ', 100.00, 'Especial', false, 8);

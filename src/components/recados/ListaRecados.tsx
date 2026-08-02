@@ -22,7 +22,7 @@ export function ListaRecados() {
   if (recados.length === 0) {
     return (
       <p className="mt-12 text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/50">
-        Ainda não há recados por aqui. Seja o primeiro a deixar um carinho! 💜
+        Ainda não há recados por aqui. Seja o primeiro a deixar um carinho! 
       </p>
     );
   }

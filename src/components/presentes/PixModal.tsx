@@ -93,12 +93,12 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
 
         {status === "ok" ? (
           <div className="py-10 text-center">
-            <div className="text-5xl">💜</div>
+            <div className="text-5xl"></div>
             <p className="mt-4 font-[family-name:var(--font-corpo)] text-xl text-tinta">
               Muito obrigado, {nome.trim() || "de coração"}!
             </p>
             <p className="mt-2 font-[family-name:var(--font-corpo)] text-base text-tinta/70">
-              Seu carinho de {brl(valorNum)} foi enviado aos noivos. Muito obrigado! 💜
+              Seu carinho de {brl(valorNum)} foi enviado aos noivos. Muito obrigado!
             </p>
             <Botao className="mt-6" onClick={onClose}>
               Fechar
@@ -119,7 +119,7 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                   />
                 </div>
                 <span className="mt-1 block font-[family-name:var(--font-corpo)] text-sm text-salvia-escuro">
-                  Escolha o valor que quiser presentear 💜
+                  Escolha o valor que quiser presentear 
                 </span>
               </label>
             ) : (

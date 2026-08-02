@@ -1,4 +1,4 @@
-# Casamento Geovana & João 💜
+# Casamento Geovana & João 
 
 Site de casamento com confirmação de presença (RSVP), lista de presentes via PIX
 direto, mural de recados e painel de administração para os noivos.

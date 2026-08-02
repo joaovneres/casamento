@@ -20,7 +20,7 @@ export default function PaginaRecados() {
         <Secao id="recados" className="bg-lavanda-suave">
           <TituloSecao eyebrow="Deixe seu carinho" titulo="Mural de Recados" />
           <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
-            As mensagens que os convidados deixaram para os noivos. Aproveite e deixe a sua também. 💜
+            As mensagens que os convidados deixaram para os noivos. Aproveite e deixe a sua também. 
           </p>
 
           <ListaRecados />

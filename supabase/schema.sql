@@ -10,6 +10,7 @@ create table if not exists public.recados (
   nome text not null,
   mensagem text not null,
   aprovado boolean not null default false,
+  publico boolean not null default true,   -- false = só para os noivos (não vai ao mural)
   criado_em timestamptz not null default now()
 );
 
@@ -48,7 +49,7 @@ create policy insert_recado_public on public.recados
   for insert to anon, authenticated with check (true);
 drop policy if exists select_recado_aprovado on public.recados;
 create policy select_recado_aprovado on public.recados
-  for select to anon using (aprovado = true);
+  for select to anon using (aprovado = true and publico = true);
 drop policy if exists select_recado_auth on public.recados;
 create policy select_recado_auth on public.recados
   for select to authenticated using (true);

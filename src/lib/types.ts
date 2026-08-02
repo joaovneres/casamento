@@ -19,6 +19,7 @@ export type Recado = {
   nome: string;
   mensagem: string;
   aprovado: boolean;
+  publico: boolean; // false = só para os noivos (não aparece no mural)
   criado_em: string;
 };
 

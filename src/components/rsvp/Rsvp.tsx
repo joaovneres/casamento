@@ -23,7 +23,7 @@ export function Rsvp() {
     try {
       const c = await buscarConvite(codigo);
       if (!c) {
-        setErro("Código não encontrado. Confira com os noivos. 💜");
+        setErro("Código não encontrado. Confira com os noivos. ");
       } else {
         setConvite(c);
         // inicia cada pessoa com a resposta anterior (ou "vai" como padrão).
@@ -104,7 +104,7 @@ export function Rsvp() {
                   </span>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { v: true, l: "Vai 🥂" },
+                      { v: true, l: "Vai" },
                       { v: false, l: "Não vai" },
                     ].map((o) => (
                       <button
@@ -148,12 +148,12 @@ export function Rsvp() {
 
         {fase === "ok" && (
           <div className="py-8 text-center">
-            <div className="text-5xl">{totalVao > 0 ? "🥂" : "💜"}</div>
+            <div className="text-5xl">{totalVao > 0 ? "" : ""}</div>
             <p className="mt-4 font-[family-name:var(--font-corpo)] text-2xl text-tinta">
               {totalVao > 0 ? "Que alegria! Confirmado." : "Sentiremos sua falta."}
             </p>
             <p className="mt-2 font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
-              Obrigado por avisar. 💜
+              Obrigado por avisar. 
             </p>
           </div>
         )}

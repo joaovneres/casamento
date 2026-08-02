@@ -20,7 +20,7 @@ const itens: ItemManual[] = [
       "Eles: terno ou blazer com calça social. Gravata fica a seu critério.",
       "Elas: vestido midi ou longo, ou um bom conjunto social elegante.",
       "Evite branco, off-white e nude muito claro — são tons da noiva.",
-      "Aposte nos tons de lavanda, verde-sálvia e champanhe da nossa paleta. 💜",
+      "Aposte nos tons de lavanda, verde-sálvia e champanhe da nossa paleta. ",
     ],
   },
   {
@@ -65,7 +65,7 @@ const itens: ItemManual[] = [
       "Confirme pelo menu “Confirmar” aqui mesmo no site.",
       "Informe quantos acompanhantes virão com você.",
       "Não vai poder vir? Avise também — ajuda demais na organização.",
-      "Quanto antes confirmar, melhor conseguimos planejar tudo. 💜",
+      "Quanto antes confirmar, melhor conseguimos planejar tudo. ",
     ],
   },
   {
@@ -77,7 +77,7 @@ const itens: ItemManual[] = [
       "A lista de presentes é apenas uma opção carinhosa, sem obrigação.",
       "As cotas têm valor sugerido, mas você escolhe quanto contribuir.",
       "O pagamento é via PIX, direto e simples, ali na seção “Presentes”.",
-      "Cada contribuição vira memória da nossa lua de mel. 🌙💜",
+      "Cada contribuição vira memória da nossa lua de mel. 🌙",
     ],
   },
 ];

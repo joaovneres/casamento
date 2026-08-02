@@ -7,12 +7,15 @@ export async function listarRecadosAprovados(): Promise<Recado[]> {
     .from("recados")
     .select("*")
     .eq("aprovado", true)
+    .eq("publico", true)
     .order("criado_em", { ascending: false });
   return (data as Recado[]) ?? [];
 }
 
-export async function enviarRecado(nome: string, mensagem: string) {
-  return supabase.from("recados").insert({ nome: nome.trim(), mensagem: mensagem.trim() });
+export async function enviarRecado(nome: string, mensagem: string, publico: boolean) {
+  return supabase
+    .from("recados")
+    .insert({ nome: nome.trim(), mensagem: mensagem.trim(), publico });
 }
 
 // ---------- Admin ----------
