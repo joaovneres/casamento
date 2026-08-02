@@ -24,19 +24,19 @@ function CoresParaEvitar() {
       <p className="font-[family-name:var(--font-corpo)] text-base text-tinta">
         Evite estas cores (dos noivos e da decoração):
       </p>
-      <div className="mt-3 flex flex-wrap justify-center gap-3">
+      <div className="mx-auto mt-3 grid max-w-[17rem] grid-cols-2 gap-x-4 gap-y-3">
         {coresEvitar.map((c) => (
-          <div key={c.nome} className="flex w-14 flex-col items-center gap-1">
+          <div key={c.nome} className="flex items-center gap-2">
             <span
-              className="h-7 w-7 rounded-md border border-tinta/20"
+              className="h-11 w-11 shrink-0 rounded-lg border border-tinta/20"
               style={{ backgroundColor: c.cor }}
             />
-            <span className="text-[10px] leading-tight text-tinta/60">{c.nome}</span>
+            <span className="text-left text-[12px] leading-tight text-tinta/70">{c.nome}</span>
           </div>
         ))}
       </div>
-      <p className="mt-3 font-[family-name:var(--font-corpo)] text-base text-tinta">
-        E nada de preto.
+      <p className="mt-4 font-[family-name:var(--font-corpo)] text-base text-tinta">
+        Se puderem, evitem o preto na camisa ou no vestido — na calça, sem problema.
       </p>
     </div>
   );
@@ -59,7 +59,6 @@ const itens: ItemManual[] = [
     titulo: "O que vestir",
     texto: "O traje é esporte fino — capriche no look! Toque para ver as cores a evitar.",
     dicas: [
-      "Esporte fino: eles de terno ou blazer com calça social; elas de vestido midi/longo ou conjunto social elegante.",
       <CoresParaEvitar key="cores" />,
     ],
   },
@@ -76,7 +75,7 @@ const itens: ItemManual[] = [
     icone: <IconCelular />,
     titulo: "Cerimônia sem celular",
     texto:
-      "Durante a cerimônia, deixe o celular no silencioso e guardado. Queremos ver o seu rosto, não a tela — os cliques ficam com os nossos fotógrafos.",
+      "Durante a cerimônia, deixe o celular no silencioso e guardado. Queremos que você aproveite cada instante com a gente, sem a preocupação de registrar — isso a gente deixa com os nossos fotógrafos.",
     dicas: [
       "Deixe o aparelho no silencioso — de preferência sem nem vibrar.",
       "Nada de fotos com flash: pode atrapalhar os registros oficiais.",
@@ -91,7 +90,6 @@ const itens: ItemManual[] = [
     dicas: [
       "Na recepção o celular está liberado: fotografe e grave à vontade.",
       "Marque os noivos nos stories para a gente repostar e guardar.",
-      "Topa dançar? A pista é sua a noite inteira.",
     ],
   },
   {

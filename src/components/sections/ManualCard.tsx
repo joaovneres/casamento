@@ -48,7 +48,7 @@ export function ManualCard({ item }: { item: ItemManual }) {
   }
 
   return (
-    <div className="min-h-[320px] [perspective:1400px]">
+    <div className="min-h-[360px] [perspective:1400px]">
       <div
         role="button"
         tabIndex={0}
@@ -62,7 +62,7 @@ export function ManualCard({ item }: { item: ItemManual }) {
           if (virado && e.key === "ArrowRight") vai(1);
           if (virado && e.key === "ArrowLeft") vai(-1);
         }}
-        className="relative h-full min-h-[320px] w-full cursor-pointer transition-transform duration-500 [transform-style:preserve-3d] focus:outline-none"
+        className="relative h-full min-h-[360px] w-full cursor-pointer transition-transform duration-500 [transform-style:preserve-3d] focus:outline-none"
         style={{ transform: virado ? "rotateY(180deg)" : undefined }}
       >
         {/* Frente */}

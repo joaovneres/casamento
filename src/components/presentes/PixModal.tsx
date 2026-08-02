@@ -129,7 +129,7 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                   <span className="font-[family-name:var(--font-titulo)] text-xl text-ameixa">
                     {brl(valorNum)}
                   </span>
-                  <span className="eyebrow text-[9px] text-tinta/45">Valor da cota</span>
+                  <span className="eyebrow text-[9px] text-tinta/45">Valor do presente</span>
                 </div>
               </div>
             )}
