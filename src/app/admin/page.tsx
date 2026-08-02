@@ -162,10 +162,10 @@ export default function Admin() {
                   )}
                   {recebidos.map((r) => (
                     <tr key={r.id} className="border-t border-lavanda/15">
-                      <td className="px-4 py-3">{r.nome_convidado}</td>
-                      <td className="px-4 py-3">{r.presente_titulo}</td>
+                      <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.nome_convidado}</td>
+                      <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.presente_titulo}</td>
                       <td className="px-4 py-3 font-medium text-ameixa">{brl(Number(r.valor))}</td>
-                      <td className="px-4 py-3 text-tinta/70">{r.mensagem ?? "—"}</td>
+                      <td className="max-w-sm px-4 py-3 text-tinta/70 [overflow-wrap:anywhere]">{r.mensagem ?? "—"}</td>
                       <td className="px-4 py-3">
                         <button
                           onClick={() => toggleConferido(r)}
@@ -193,11 +193,11 @@ export default function Admin() {
                   key={r.id}
                   className="flex items-start justify-between gap-4 rounded-2xl border border-lavanda/25 bg-white p-4"
                 >
-                  <div>
-                    <p className="font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80">
+                  <div className="min-w-0">
+                    <p className="font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80 [overflow-wrap:anywhere]">
                       “{r.mensagem}”
                     </p>
-                    <p className="eyebrow mt-1 text-[10px] text-ameixa/80">
+                    <p className="eyebrow mt-1 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">
                       — {r.nome}
                       {!r.publico && (
                         <span className="ml-2 rounded-full bg-champanhe px-2 py-0.5 text-[9px] text-tinta/70">

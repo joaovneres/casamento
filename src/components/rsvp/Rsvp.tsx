@@ -99,7 +99,7 @@ export function Rsvp() {
                   key={g.id}
                   className="flex flex-col gap-2 rounded-2xl border border-lavanda/25 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <span className="font-[family-name:var(--font-corpo)] text-lg text-tinta">
+                  <span className="min-w-0 font-[family-name:var(--font-corpo)] text-lg text-tinta [overflow-wrap:anywhere]">
                     {g.nome}
                   </span>
                   <div className="grid grid-cols-2 gap-2">

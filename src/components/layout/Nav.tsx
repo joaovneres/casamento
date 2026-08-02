@@ -41,7 +41,7 @@ export function Nav() {
         <a href="/#topo" aria-label={site.casal} className="flex items-center">
           <Image src="/logo.png" alt={site.casal} width={160} height={166} priority className="h-14 w-auto sm:h-16" />
         </a>
-        <ul className="hidden gap-7 lg:flex lg:gap-9">
+        <ul className="hidden gap-5 md:flex md:gap-6 lg:gap-9">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="eyebrow text-[11px] text-tinta/70 transition hover:text-ameixa lg:text-xs">
@@ -51,7 +51,7 @@ export function Nav() {
           ))}
         </ul>
         <button
-          className="eyebrow text-[11px] text-ameixa lg:hidden"
+          className="eyebrow text-[11px] text-ameixa md:hidden"
           onClick={() => setAberto((v) => !v)}
           aria-label="Menu"
         >
@@ -59,7 +59,7 @@ export function Nav() {
         </button>
       </nav>
       {aberto && (
-        <ul className="flex flex-col gap-1 border-t border-lavanda/20 bg-offwhite/95 px-6 pb-4 lg:hidden">
+        <ul className="flex flex-col gap-1 border-t border-lavanda/20 bg-offwhite/95 px-6 pb-4 md:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <a

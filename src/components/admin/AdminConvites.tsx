@@ -119,7 +119,7 @@ export function AdminConvites() {
               <ul className="mt-3 divide-y divide-lavanda/15">
                 {c.convidados.map((g) => (
                   <li key={g.id} className="flex items-center justify-between gap-3 py-2">
-                    <span className="text-sm text-tinta">{g.nome}</span>
+                    <span className="min-w-0 text-sm text-tinta [overflow-wrap:anywhere]">{g.nome}</span>
                     <div className="flex items-center gap-3">
                       <StatusChip confirmado={g.confirmado} />
                       <button

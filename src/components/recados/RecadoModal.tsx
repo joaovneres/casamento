@@ -24,7 +24,7 @@ export function RecadoModal({ recado, onClose }: { recado: Recado; onClose: () =
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between">
-          <p className="eyebrow text-[10px] text-ameixa/80">Recado de {recado.nome}</p>
+          <p className="eyebrow min-w-0 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">Recado de {recado.nome}</p>
           <button onClick={onClose} className="text-2xl leading-none text-tinta/50 hover:text-ameixa">
             ×
           </button>
