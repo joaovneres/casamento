@@ -1,12 +1,12 @@
-import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
-import { Historia } from "@/components/Historia";
-import { Informacoes } from "@/components/Informacoes";
-import { ManualConvidados } from "@/components/ManualConvidados";
-import { Presentes } from "@/components/Presentes";
-import { Rsvp } from "@/components/Rsvp";
-import { Mural } from "@/components/Mural";
-import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/layout/Nav";
+import { Hero } from "@/components/layout/Hero";
+import { Historia } from "@/components/sections/Historia";
+import { Informacoes } from "@/components/sections/Informacoes";
+import { ManualConvidados } from "@/components/sections/ManualConvidados";
+import { Presentes } from "@/components/presentes/Presentes";
+import { Rsvp } from "@/components/rsvp/Rsvp";
+import { Mural } from "@/components/recados/Mural";
+import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (

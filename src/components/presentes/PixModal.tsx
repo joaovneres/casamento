@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 import { gerarPixCopiaECola } from "@/lib/pix";
 import { registrarPresente } from "@/lib/api/presentes";
 import { brl, type Presente } from "@/lib/types";
-import { Botao } from "./ui";
-import { MidiaPresente } from "./presenteCards";
+import { Botao } from "@/components/ui";
+import { MidiaPresente } from "./cards";
 
 export function PixModal({ presente, onClose }: { presente: Presente; onClose: () => void }) {
   const [valor, setValor] = useState<string>(presente.valor_sugerido.toFixed(2));

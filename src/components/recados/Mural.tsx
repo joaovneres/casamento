@@ -4,11 +4,11 @@ import Link from "next/link";
 import type { Recado } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarRecadosAprovados } from "@/lib/api/recados";
-import { Secao, TituloSecao } from "./ui";
+import { Secao, TituloSecao } from "@/components/ui";
 import { FormRecado } from "./FormRecado";
-import { CardRecado } from "./recadoCards";
+import { CardRecado } from "./cards";
 import { RecadoModal } from "./RecadoModal";
-import { IconeSeta } from "./presenteCards";
+import { IconeSeta } from "@/components/ui/icons";
 
 export function Mural() {
   const { data, carregando } = useFetch(listarRecadosAprovados);

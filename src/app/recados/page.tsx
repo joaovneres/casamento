@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/layout/Nav";
+import { Footer } from "@/components/layout/Footer";
 import { Secao, TituloSecao } from "@/components/ui";
-import { FormRecado } from "@/components/FormRecado";
-import { ListaRecados } from "@/components/ListaRecados";
+import { FormRecado } from "@/components/recados/FormRecado";
+import { ListaRecados } from "@/components/recados/ListaRecados";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Recado } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarRecadosAprovados } from "@/lib/api/recados";
-import { CardRecado } from "./recadoCards";
+import { CardRecado } from "./cards";
 import { RecadoModal } from "./RecadoModal";
 
 export function ListaRecados() {

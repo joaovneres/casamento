@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { Ornamento } from "./Florais";
+import { Ornamento } from "@/components/ui/Florais";
 
 export function Historia() {
   return (

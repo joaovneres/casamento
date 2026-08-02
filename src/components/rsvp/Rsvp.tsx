@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { Convite } from "@/lib/types";
 import { buscarConvite, responderConvite } from "@/lib/api/convites";
-import { Secao, TituloSecao, Botao } from "./ui";
+import { Secao, TituloSecao, Botao } from "@/components/ui";
 
 type Fase = "codigo" | "lista" | "ok";
 

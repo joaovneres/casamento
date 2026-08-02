@@ -7,7 +7,7 @@ import {
   excluirPresente,
   listarPresentes,
 } from "@/lib/api/presentes";
-import { MidiaPresente } from "./presenteCards";
+import { MidiaPresente } from "@/components/presentes/cards";
 
 // Campos editáveis de um presente (id fica de fora).
 type Campo = keyof Omit<Presente, "id">;

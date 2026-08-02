@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { Ramo } from "./Ramo";
+import { Ramo } from "@/components/ui/Ramo";
 import { Countdown } from "./Countdown";
 import { BotaoAgenda } from "./BotaoAgenda";
 

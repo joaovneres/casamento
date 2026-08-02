@@ -4,7 +4,7 @@ import type { Presente } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarPresentesAtivos } from "@/lib/api/presentes";
 import { PixModal } from "./PixModal";
-import { CardPresente } from "./presenteCards";
+import { CardPresente } from "./cards";
 
 export function ListaPresentes() {
   const { data: presentes, carregando } = useFetch(listarPresentesAtivos);

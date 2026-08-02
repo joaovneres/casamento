@@ -4,9 +4,10 @@ import Link from "next/link";
 import type { Presente } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarPresentesAtivos } from "@/lib/api/presentes";
-import { Secao, TituloSecao } from "./ui";
+import { Secao, TituloSecao } from "@/components/ui";
 import { PixModal } from "./PixModal";
-import { CardPresente, IconeSeta } from "./presenteCards";
+import { CardPresente } from "./cards";
+import { IconeSeta } from "@/components/ui/icons";
 
 export function Presentes() {
   const { data, carregando } = useFetch(listarPresentesAtivos);

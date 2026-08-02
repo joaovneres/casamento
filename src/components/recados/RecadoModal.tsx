@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import type { Recado } from "@/lib/types";
-import { Botao } from "./ui";
+import { Botao } from "@/components/ui";
 
 export function RecadoModal({ recado, onClose }: { recado: Recado; onClose: () => void }) {
   useEffect(() => {

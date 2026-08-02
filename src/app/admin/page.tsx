@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { brl, type Convite, type PresenteRecebido, type Recado } from "@/lib/types";
-import { AdminPresentes } from "@/components/AdminPresentes";
-import { AdminConvites } from "@/components/AdminConvites";
+import { AdminPresentes } from "@/components/admin/AdminPresentes";
+import { AdminConvites } from "@/components/admin/AdminConvites";
 import { conferirRecebido, listarPresentesRecebidos } from "@/lib/api/presentes";
 import { aprovarRecado as apiAprovarRecado, listarRecados } from "@/lib/api/recados";
 import { listarConvites } from "@/lib/api/convites";

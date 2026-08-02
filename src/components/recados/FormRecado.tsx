@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { enviarRecado } from "@/lib/api/recados";
-import { Botao } from "./ui";
+import { Botao } from "@/components/ui";
 
 export function FormRecado({ onEnviado }: { onEnviado?: () => void }) {
   const [nome, setNome] = useState("");
