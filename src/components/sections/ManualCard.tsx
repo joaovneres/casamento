@@ -6,7 +6,7 @@ export type ItemManual = {
   icone: React.ReactNode;
   titulo: string;
   texto: string;
-  dicas: string[];
+  dicas: React.ReactNode[];
 };
 
 export function ManualCard({ item }: { item: ItemManual }) {
@@ -88,9 +88,9 @@ export function ManualCard({ item }: { item: ItemManual }) {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
           >
-            <p className="font-[family-name:var(--font-corpo)] text-base leading-relaxed text-tinta">
+            <div className="font-[family-name:var(--font-corpo)] text-base leading-relaxed text-tinta">
               {item.dicas[i]}
-            </p>
+            </div>
           </div>
 
           <div className="mt-2 flex items-center justify-between">

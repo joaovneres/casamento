@@ -10,17 +10,57 @@ import {
 } from "@/components/ui/icons";
 import { ManualCard, type ItemManual } from "./ManualCard";
 
+const coresEvitar = [
+  { nome: "Branco", cor: "#ffffff" },
+  { nome: "Off-white", cor: "#faf6f0" },
+  { nome: "Nude claro", cor: "#e8cebf" },
+  { nome: "Lavanda", cor: "#c8a2c8" },
+  { nome: "Verde Tiffany", cor: "#81d8d0" },
+];
+
+function CoresParaEvitar() {
+  return (
+    <div>
+      <p className="font-[family-name:var(--font-corpo)] text-base text-tinta">
+        Evite estas cores (dos noivos e da decoração):
+      </p>
+      <div className="mt-3 flex flex-wrap justify-center gap-3">
+        {coresEvitar.map((c) => (
+          <div key={c.nome} className="flex w-14 flex-col items-center gap-1">
+            <span
+              className="h-7 w-7 rounded-md border border-tinta/20"
+              style={{ backgroundColor: c.cor }}
+            />
+            <span className="text-[10px] leading-tight text-tinta/60">{c.nome}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 font-[family-name:var(--font-corpo)] text-base text-tinta">
+        E nada de preto.
+      </p>
+    </div>
+  );
+}
+
 const itens: ItemManual[] = [
+  {
+    icone: <IconCoracao />,
+    titulo: "Confirme sua presença",
+    texto:
+      "Confirme sua presença aqui pelo site, com o código do seu convite. Isso nos ajuda muito na organização do grande dia.",
+    dicas: [
+      "Use o código do convite que você recebeu, na seção “Confirmar”.",
+      "Marque quem vai e quem não vai da sua família.",
+      "Não vai poder vir? Avise também — ajuda demais na organização.",
+    ],
+  },
   {
     icone: <IconTraje />,
     titulo: "O que vestir",
-    texto:
-      "O traje é esporte fino — capriche no look! Com carinho, pedimos que evitem branco e off-white, reservados à noiva.",
+    texto: "O traje é esporte fino — capriche no look! Toque para ver as cores a evitar.",
     dicas: [
-      "Eles: terno ou blazer com calça social. Gravata fica a seu critério.",
-      "Elas: vestido midi ou longo, ou um bom conjunto social elegante.",
-      "Evite branco, off-white e nude muito claro — são tons da noiva.",
-      "Aposte nos tons de lavanda, verde-sálvia e champanhe da nossa paleta. ",
+      "Esporte fino: eles de terno ou blazer com calça social; elas de vestido midi/longo ou conjunto social elegante.",
+      <CoresParaEvitar key="cores" />,
     ],
   },
   {
@@ -30,7 +70,6 @@ const itens: ItemManual[] = [
     dicas: [
       `Portões abrem cerca de 30 min antes; a entrada da noiva é às ${site.hora} em ponto.`,
       "Considere o trânsito e o tempo para estacionar na hora de sair de casa.",
-      "Chegando cedo você garante um bom lugar e recebe os noivos com calma. 😉",
     ],
   },
   {
@@ -42,30 +81,17 @@ const itens: ItemManual[] = [
       "Deixe o aparelho no silencioso — de preferência sem nem vibrar.",
       "Nada de fotos com flash: pode atrapalhar os registros oficiais.",
       "Não entre no corredor nem estenda o braço para filmar a entrada.",
-      "As melhores fotos a gente compartilha com todos depois! 📸",
     ],
   },
   {
     icone: <IconCamera />,
     titulo: "Na festa, fotografe!",
     texto:
-      "Na recepção é só alegria: dance, fotografe à vontade e marque os noivos. Vamos amar rever cada momento com vocês. 📸",
+      "Na recepção é só alegria: dance, fotografe à vontade e marque os noivos. Vamos amar rever cada momento com vocês.",
     dicas: [
       "Na recepção o celular está liberado: fotografe e grave à vontade.",
       "Marque os noivos nos stories para a gente repostar e guardar.",
-      "Topou dançar? A pista é sua a noite inteira. 🕺💃",
-    ],
-  },
-  {
-    icone: <IconCoracao />,
-    titulo: "Confirme sua presença",
-    texto:
-      "Confirme (e informe acompanhantes) na seção de confirmação aqui do site. Isso nos ajuda muito na organização do grande dia.",
-    dicas: [
-      "Confirme pelo menu “Confirmar” aqui mesmo no site.",
-      "Informe quantos acompanhantes virão com você.",
-      "Não vai poder vir? Avise também — ajuda demais na organização.",
-      "Quanto antes confirmar, melhor conseguimos planejar tudo. ",
+      "Topa dançar? A pista é sua a noite inteira.",
     ],
   },
   {
@@ -75,9 +101,8 @@ const itens: ItemManual[] = [
       "O seu carinho já é o nosso maior presente. Se quiser nos abençoar além disso, temos a lista de presentes com contribuição via PIX.",
     dicas: [
       "A lista de presentes é apenas uma opção carinhosa, sem obrigação.",
-      "As cotas têm valor sugerido, mas você escolhe quanto contribuir.",
-      "O pagamento é via PIX, direto e simples, ali na seção “Presentes”.",
-      "Cada contribuição vira memória da nossa lua de mel. 🌙",
+      "As cotas têm valor sugerido, mas você escolhe quanto contribuir — é só escolher um presente.",
+      "O pagamento é via PIX, direto e simples, na seção “Presentes”.",
     ],
   },
 ];
