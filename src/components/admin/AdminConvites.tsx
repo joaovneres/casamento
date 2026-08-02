@@ -11,12 +11,16 @@ import {
   marcarConviteEnviado,
 } from "@/lib/api/convites";
 
+type Filtro = "todos" | "nao_enviados" | "enviados" | "pendentes" | "confirmados" | "recusados";
+
 export function AdminConvites() {
   const [convites, setConvites] = useState<Convite[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [novoRotulo, setNovoRotulo] = useState("");
   const [novoNome, setNovoNome] = useState<Record<string, string>>({});
   const [copiado, setCopiado] = useState<string | null>(null);
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const [busca, setBusca] = useState("");
 
   const carregar = useCallback(async () => {
     setConvites(await listarConvites());
@@ -68,6 +72,44 @@ export function AdminConvites() {
 
   if (carregando) return <p className="text-tinta/40">Carregando convites…</p>;
 
+  // ----- Métricas -----
+  const totalConvites = convites.length;
+  const enviados = convites.filter((c) => c.enviado).length;
+  const pessoas = convites.flatMap((c) => c.convidados);
+  const totalConvidados = pessoas.length;
+  const confirmados = pessoas.filter((g) => g.confirmado === true).length;
+  const recusaram = pessoas.filter((g) => g.confirmado === false).length;
+  const pendentes = pessoas.filter((g) => g.confirmado == null).length;
+
+  // ----- Filtro/busca da listagem -----
+  const q = busca.trim().toLowerCase();
+  const filtrados = convites.filter((c) => {
+    if (filtro === "enviados" && !c.enviado) return false;
+    if (filtro === "nao_enviados" && c.enviado) return false;
+    if (filtro === "pendentes" && !c.convidados.some((g) => g.confirmado == null)) return false;
+    if (filtro === "confirmados" && !c.convidados.some((g) => g.confirmado === true)) return false;
+    if (filtro === "recusados" && !c.convidados.some((g) => g.confirmado === false)) return false;
+    if (
+      q &&
+      !(
+        (c.rotulo ?? "").toLowerCase().includes(q) ||
+        c.codigo.toLowerCase().includes(q) ||
+        c.convidados.some((g) => g.nome.toLowerCase().includes(q))
+      )
+    )
+      return false;
+    return true;
+  });
+
+  const filtros: { id: Filtro; label: string }[] = [
+    { id: "todos", label: "Todos" },
+    { id: "nao_enviados", label: "Não enviados" },
+    { id: "enviados", label: "Enviados" },
+    { id: "pendentes", label: "Com pendências" },
+    { id: "confirmados", label: "Com confirmados" },
+    { id: "recusados", label: "Com recusas" },
+  ];
+
   return (
     <div>
       {/* criar convite */}
@@ -90,15 +132,43 @@ export function AdminConvites() {
         </button>
       </div>
 
-      {convites.length > 0 && (
-        <p className="mt-4 font-[family-name:var(--font-corpo)] text-sm text-tinta/60">
-          {convites.filter((c) => c.enviado).length} de {convites.length} convites enviados.
-        </p>
-      )}
+      {/* Métricas */}
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Metric titulo="Convites" valor={`${totalConvites}`} />
+        <Metric titulo="Enviados" valor={`${enviados}/${totalConvites}`} />
+        <Metric titulo="Convidados" valor={`${totalConvidados}`} />
+        <Metric titulo="Confirmados" valor={`${confirmados}`} destaque />
+        <Metric titulo="Não vão" valor={`${recusaram}`} />
+        <Metric titulo="Pendentes" valor={`${pendentes}`} />
+      </div>
+
+      {/* Filtros + busca */}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        {filtros.map((f) => (
+          <button
+            key={f.id}
+            onClick={() => setFiltro(f.id)}
+            className={`eyebrow rounded-full px-3 py-1.5 text-[10px] transition ${
+              filtro === f.id ? "bg-ameixa text-offwhite" : "bg-lavanda-suave text-tinta/60 hover:text-ameixa"
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+        <input
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar por família, código ou pessoa…"
+          className="ml-auto grow rounded-full border border-lavanda/40 bg-white px-4 py-1.5 text-sm text-tinta outline-none focus:border-ameixa/60 sm:grow-0 sm:min-w-[16rem]"
+        />
+      </div>
 
       <div className="mt-5 space-y-4">
         {convites.length === 0 && <p className="text-tinta/40">Nenhum convite criado ainda.</p>}
-        {convites.map((c) => {
+        {convites.length > 0 && filtrados.length === 0 && (
+          <p className="text-tinta/40">Nenhum convite para este filtro/busca.</p>
+        )}
+        {filtrados.map((c) => {
           const vao = c.convidados.filter((g) => g.confirmado === true).length;
           const nao = c.convidados.filter((g) => g.confirmado === false).length;
           const pend = c.convidados.filter((g) => g.confirmado == null).length;
@@ -178,6 +248,21 @@ export function AdminConvites() {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function Metric({ titulo, valor, destaque }: { titulo: string; valor: string; destaque?: boolean }) {
+  return (
+    <div className="rounded-2xl border border-lavanda/25 bg-white p-4 text-center">
+      <p className="eyebrow text-[9px] text-tinta/50">{titulo}</p>
+      <p
+        className={`mt-1 font-[family-name:var(--font-titulo)] text-2xl ${
+          destaque ? "text-salvia-escuro" : "text-ameixa"
+        }`}
+      >
+        {valor}
+      </p>
     </div>
   );
 }
