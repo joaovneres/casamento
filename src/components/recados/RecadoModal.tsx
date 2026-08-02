@@ -30,10 +30,10 @@ export function RecadoModal({ recado, onClose }: { recado: Recado; onClose: () =
           </button>
         </div>
 
-        <p className="mt-4 font-[family-name:var(--font-corpo)] text-xl italic leading-relaxed text-tinta/85">
+        <p className="mt-4 font-[family-name:var(--font-corpo)] text-xl italic leading-relaxed text-tinta/85 [overflow-wrap:anywhere]">
           “{recado.mensagem}”
         </p>
-        <p className="eyebrow mt-5 text-[11px] text-ameixa/80">— {recado.nome}</p>
+        <p className="eyebrow mt-5 text-[11px] text-ameixa/80 [overflow-wrap:anywhere]">— {recado.nome}</p>
 
         <Botao className="mt-6 w-full" onClick={onClose}>
           Fechar

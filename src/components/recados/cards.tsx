@@ -40,13 +40,13 @@ export function CardRecado({
     >
       <p
         ref={ref}
-        className={`font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80 ${
+        className={`font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80 [overflow-wrap:anywhere] ${
           truncar ? "line-clamp-5" : ""
         }`}
       >
         “{r.mensagem}”
       </p>
-      <p className="eyebrow mt-3 text-[10px] text-ameixa/80">— {r.nome}</p>
+      <p className="eyebrow mt-3 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">— {r.nome}</p>
       {clicavel && cortado && (
         <span className="eyebrow mt-3 text-[9px] text-ameixa/70">Ler mensagem completa →</span>
       )}
