@@ -8,6 +8,7 @@ import {
   excluirConvite,
   gerarCodigo,
   listarConvites,
+  marcarConviteEnviado,
 } from "@/lib/api/convites";
 
 export function AdminConvites() {
@@ -39,6 +40,13 @@ export function AdminConvites() {
     await adicionarConvidado(conviteId, nome, qtd + 1);
     setNovoNome((s) => ({ ...s, [conviteId]: "" }));
     carregar();
+  }
+
+  async function toggleEnviado(c: Convite) {
+    const enviado = !c.enviado;
+    // atualização otimista para resposta imediata
+    setConvites((lista) => lista.map((x) => (x.id === c.id ? { ...x, enviado } : x)));
+    await marcarConviteEnviado(c.id, enviado);
   }
 
   async function removerConvidado(id: string) {
@@ -82,6 +90,12 @@ export function AdminConvites() {
         </button>
       </div>
 
+      {convites.length > 0 && (
+        <p className="mt-4 font-[family-name:var(--font-corpo)] text-sm text-tinta/60">
+          {convites.filter((c) => c.enviado).length} de {convites.length} convites enviados.
+        </p>
+      )}
+
       <div className="mt-5 space-y-4">
         {convites.length === 0 && <p className="text-tinta/40">Nenhum convite criado ainda.</p>}
         {convites.map((c) => {
@@ -107,6 +121,17 @@ export function AdminConvites() {
                   <span className="text-xs text-tinta/50">
                     {vao} vão · {nao} não · {pend} pendente(s)
                   </span>
+                  <button
+                    onClick={() => toggleEnviado(c)}
+                    title="Marcar se o convite já foi enviado para a família"
+                    className={`eyebrow rounded-full px-3 py-1 text-[10px] transition ${
+                      c.enviado
+                        ? "bg-salvia/40 text-salvia-escuro"
+                        : "bg-champanhe text-tinta/70 hover:bg-champanhe/70"
+                    }`}
+                  >
+                    {c.enviado ? "✓ Convite enviado" : "Marcar enviado"}
+                  </button>
                   <button
                     onClick={() => removerConvite(c)}
                     className="eyebrow rounded-full border border-red-300 px-3 py-1 text-[10px] text-red-500 transition hover:bg-red-50"

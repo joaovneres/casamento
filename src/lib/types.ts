@@ -35,6 +35,7 @@ export type Convite = {
   id: string;
   codigo: string;
   rotulo: string | null;
+  enviado?: boolean; // controle interno dos noivos (só no /admin)
   criado_em?: string;
   convidados: Convidado[];
 };

@@ -9,6 +9,7 @@ create table if not exists public.convites (
   id uuid primary key default gen_random_uuid(),
   codigo text not null unique,
   rotulo text,                         -- ex.: "Família Silva"
+  enviado boolean not null default false,  -- controle interno: convite já enviado?
   criado_em timestamptz not null default now()
 );
 

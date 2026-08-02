@@ -25,7 +25,7 @@ export async function responderConvite(
 export async function listarConvites(): Promise<Convite[]> {
   const { data } = await supabase
     .from("convites")
-    .select("id, codigo, rotulo, criado_em, convidados(id, nome, confirmado, respondido_em, ordem)")
+    .select("id, codigo, rotulo, enviado, criado_em, convidados(id, nome, confirmado, respondido_em, ordem)")
     .order("criado_em", { ascending: false });
   const convites = (data as Convite[]) ?? [];
   // ordena convidados por ordem/nome
@@ -51,6 +51,10 @@ export async function criarConvite(rotulo: string, codigo: string) {
 
 export async function excluirConvite(id: string) {
   return supabase.from("convites").delete().eq("id", id);
+}
+
+export async function marcarConviteEnviado(id: string, enviado: boolean) {
+  return supabase.from("convites").update({ enviado }).eq("id", id);
 }
 
 export async function adicionarConvidado(convite_id: string, nome: string, ordem: number) {
