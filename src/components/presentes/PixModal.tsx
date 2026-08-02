@@ -114,7 +114,7 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                   <input
                     inputMode="decimal"
                     value={valor}
-                    onChange={(e) => setValor(e.target.value)}
+                    onChange={(e) => setValor(e.target.value.replace(/[^\d.,]/g, ""))}
                     className="w-full bg-transparent px-2 py-2.5 text-lg text-tinta outline-none"
                   />
                 </div>
@@ -129,7 +129,6 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                   <span className="font-[family-name:var(--font-titulo)] text-xl text-ameixa">
                     {brl(valorNum)}
                   </span>
-                  <span className="eyebrow text-[9px] text-tinta/45">Valor do presente</span>
                 </div>
               </div>
             )}
