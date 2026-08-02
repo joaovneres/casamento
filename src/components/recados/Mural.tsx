@@ -15,8 +15,8 @@ export function Mural() {
   const [selecionado, setSelecionado] = useState<Recado | null>(null);
   const recados = data ?? [];
 
-  // Preview do carrossel: 5 recados, depois "ver o mural completo".
-  const preview = recados.slice(0, 5);
+  // Preview do carrossel: 4 recados, depois "ver o mural completo".
+  const preview = recados.slice(0, 4);
 
   return (
     <Secao id="recados" className="bg-lavanda-suave">

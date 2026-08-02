@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 const links = [
-  { href: "/#historia", label: "História" },
   { href: "/#informacoes", label: "Informações" },
   { href: "/#manual", label: "Manual" },
   { href: "/presentes", label: "Presentes" },

@@ -14,9 +14,9 @@ export function Presentes() {
   const [selecionado, setSelecionado] = useState<Presente | null>(null);
   const presentes = data ?? [];
 
-  // Preview do carrossel: 4 presentes + a cota livre (valor livre) ao final, depois "ver lista completa".
+  // Preview do carrossel: 3 presentes + a cota livre (valor livre) ao final, depois "ver lista completa".
   const cotaLivre = presentes.find((p) => p.valor_fixo === false);
-  const preview = presentes.filter((p) => p !== cotaLivre).slice(0, 4);
+  const preview = presentes.filter((p) => p !== cotaLivre).slice(0, 3);
 
   return (
     <Secao id="presentes" className="bg-lavanda-suave">

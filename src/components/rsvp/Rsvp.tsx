@@ -58,7 +58,7 @@ export function Rsvp() {
 
   return (
     <Secao id="rsvp" className="bg-vinheta">
-      <TituloSecao eyebrow="Faremos festa!" titulo="Confirmação de Presença" />
+      <TituloSecao eyebrow="Faremos festa!" titulo="Contamos com Você" />
 
       <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-lavanda/25 bg-white/70 p-8 shadow-sm">
         {fase === "codigo" && (

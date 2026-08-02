@@ -11,7 +11,7 @@ insert into public.presentes
   (titulo, descricao, valor_sugerido, categoria, valor_fixo, ordem) values
 
   -- Lua de mel ---------------------------------------------------------
-  ('Cota Lua de Mel',   'Ajude o casal a viver uma lua de mel inesquecível ✈️', 300.00, 'Lua de Mel', true, 1),
+  ('Cota Lua de Mel',   'Ajude o casal a viver uma lua de mel inesquecível', 300.00, 'Lua de Mel', true, 1),
   ('Jantar Romântico',  'Um jantar especial à luz de velas durante a viagem',   150.00, 'Lua de Mel', true, 2),
   ('Passeio a Dois',    'Um passeio ao pôr do sol para os dois',                 120.00, 'Lua de Mel', true, 3),
 

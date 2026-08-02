@@ -15,7 +15,7 @@ export default function PaginaPresentes() {
   return (
     <>
       <Nav />
-      <main className="pt-24">
+      <main className="bg-lavanda-suave pt-24">
         <Secao id="presentes" className="bg-lavanda-suave">
           <TituloSecao eyebrow="Nossa lista" titulo="Lista de Presentes" />
           <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
@@ -25,7 +25,15 @@ export default function PaginaPresentes() {
 
           <ListaPresentes />
 
-          <div className="mt-12 text-center">
+          <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-lavanda/25 bg-white/60 p-6 text-center">
+            <p className="eyebrow text-[10px] text-ameixa/80">Prefere um presente físico?</p>
+            <p className="mt-3 font-[family-name:var(--font-corpo)] text-lg leading-relaxed text-tinta/75">
+              Se você deseja presentear os noivos com um item físico, ficaremos muito felizes! É só
+              entrar em contato com {site.casal} para combinarmos os detalhes com todo o carinho.
+            </p>
+          </div>
+
+          <div className="mt-10 text-center">
             <Link
               href="/#presentes"
               className="eyebrow inline-flex rounded-full border border-ameixa/40 px-8 py-3 text-xs text-ameixa transition hover:bg-white/70"

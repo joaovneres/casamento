@@ -16,7 +16,7 @@ export default function PaginaRecados() {
   return (
     <>
       <Nav />
-      <main className="pt-24">
+      <main className="bg-lavanda-suave pt-24">
         <Secao id="recados" className="bg-lavanda-suave">
           <TituloSecao eyebrow="Deixe seu carinho" titulo="Mural de Recados" />
           <p className="mx-auto mt-6 max-w-xl text-center font-[family-name:var(--font-corpo)] text-lg text-tinta/70">
