@@ -27,9 +27,9 @@ export default function PaginaPresentes() {
 
           <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-lavanda/25 bg-white/60 p-6 text-center">
             <p className="eyebrow text-[15px] text-ameixa/80">Prefere um presente físico?</p>
-            <p className="mt-3 font-[family-name:var(--font-corpo)] text-lg leading-relaxed text-tinta/75">
+            <p className="mt-3 font-[family-name:var(--font-corpo)] text-lg font-medium leading-relaxed text-tinta">
               Se você deseja presentear os noivos com um item físico, ficaremos muito felizes! É só
-              entrar em contato com {site.casal} para combinarmos os detalhes com todo o carinho.
+              entrar em contato conosco para combinarmos os detalhes com todo o carinho.
             </p>
           </div>
 
