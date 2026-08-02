@@ -109,6 +109,15 @@ export function IconDownload({ className = "h-5 w-5 shrink-0 text-ameixa" }: Ico
   );
 }
 
+export function IconCopiar({ className = "h-4 w-4" }: IconeProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
 // ---------- Presentes ----------
 export function IconePresenteDefault({ className = "h-8 w-8" }: IconeProps) {
   return (

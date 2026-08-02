@@ -6,6 +6,7 @@ import { gerarPixCopiaECola } from "@/lib/pix";
 import { registrarPresente } from "@/lib/api/presentes";
 import { brl, type Presente } from "@/lib/types";
 import { Botao } from "@/components/ui";
+import { IconCopiar } from "@/components/ui/icons";
 import { MidiaPresente } from "./cards";
 
 export function PixModal({ presente, onClose }: { presente: Presente; onClose: () => void }) {
@@ -97,7 +98,7 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
               Muito obrigado, {nome.trim() || "de coração"}!
             </p>
             <p className="mt-2 font-[family-name:var(--font-corpo)] text-base text-tinta/70">
-              Seu presente de {brl(valorNum)} foi registrado. Assim que conferirmos o PIX, tudo certo!
+              Seu carinho de {brl(valorNum)} foi enviado aos noivos. Muito obrigado! 💜
             </p>
             <Botao className="mt-6" onClick={onClose}>
               Fechar
@@ -140,11 +141,20 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
 
             <button
               onClick={copiar}
-              className="mt-3 w-full truncate rounded-xl border border-lavanda/40 bg-white px-3 py-2.5 text-center text-xs text-tinta/70 transition hover:bg-lavanda-suave"
-              title="Clique para copiar o PIX copia e cola"
+              className="eyebrow mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-ameixa px-6 py-3.5 text-sm text-offwhite shadow-sm transition hover:bg-[#5a3560]"
+              title="Copiar o PIX copia e cola"
             >
-              {copiado ? "✓ Código copiado!" : "Toque para copiar o PIX copia e cola"}
+              {copiado ? (
+                "✓ Código copiado!"
+              ) : (
+                <>
+                  <IconCopiar /> Copiar código PIX
+                </>
+              )}
             </button>
+            <p className="mt-2 text-center font-[family-name:var(--font-corpo)] text-sm text-tinta/55">
+              Cole no app do seu banco para concluir o PIX.
+            </p>
 
             <div className="mt-5 space-y-3 border-t border-lavanda/20 pt-5">
               <input
@@ -160,17 +170,19 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                 rows={2}
                 className="w-full resize-none rounded-xl border border-lavanda/40 bg-white px-3 py-2.5 text-tinta outline-none placeholder:text-tinta/40"
               />
-              <Botao onClick={registrar} disabled={status === "enviando"} className="w-full">
-                {status === "enviando" ? "Registrando..." : "Já fiz o PIX ✓"}
+              <Botao
+                onClick={registrar}
+                disabled={status === "enviando"}
+                variante="contorno"
+                className="w-full"
+              >
+                {status === "enviando" ? "Enviando..." : "Enviar presente aos noivos"}
               </Botao>
               {status === "erro" && (
                 <p className="text-center text-sm text-red-600">
-                  Ops, não deu para registrar. Tente novamente.
+                  Ops, não deu para enviar. Tente novamente.
                 </p>
               )}
-              <p className="text-center font-[family-name:var(--font-corpo)] text-sm text-tinta/50">
-                O registro ajuda os noivos a agradecerem. A conferência do PIX é feita manualmente.
-              </p>
             </div>
           </>
         )}
