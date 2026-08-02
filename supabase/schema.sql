@@ -35,6 +35,7 @@ create table if not exists public.presentes_recebidos (
   valor numeric(10,2) not null default 0,
   mensagem text,
   conferido boolean not null default false,
+  arquivado boolean not null default false,   -- "não recebido": some da lista, mas fica na base
   criado_em timestamptz not null default now()
 );
 

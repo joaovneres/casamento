@@ -48,6 +48,7 @@ export type PresenteRecebido = {
   valor: number;
   mensagem: string | null;
   conferido: boolean;
+  arquivado?: boolean; // "não recebido": escondido da lista, mas mantido na base
   criado_em: string;
 };
 

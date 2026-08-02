@@ -4,7 +4,12 @@ import { supabase } from "@/lib/supabaseClient";
 import { brl, type Convite, type PresenteRecebido, type Recado } from "@/lib/types";
 import { AdminPresentes } from "@/components/admin/AdminPresentes";
 import { AdminConvites } from "@/components/admin/AdminConvites";
-import { conferirRecebido, listarPresentesRecebidos } from "@/lib/api/presentes";
+import {
+  arquivarRecebido,
+  conferirRecebido,
+  listarPresentesRecebidos,
+  listarRecebidosArquivados,
+} from "@/lib/api/presentes";
 import { aprovarRecado as apiAprovarRecado, listarRecados } from "@/lib/api/recados";
 import { listarConvites } from "@/lib/api/convites";
 
@@ -20,6 +25,8 @@ export default function Admin() {
   const [convites, setConvites] = useState<Convite[]>([]);
   const [recebidos, setRecebidos] = useState<PresenteRecebido[]>([]);
   const [recados, setRecados] = useState<Recado[]>([]);
+  const [arquivados, setArquivados] = useState<PresenteRecebido[]>([]);
+  const [verArquivados, setVerArquivados] = useState(false);
 
   const carregar = useCallback(async () => {
     const [c, p, r] = await Promise.all([
@@ -55,6 +62,19 @@ export default function Admin() {
   async function toggleConferido(pr: PresenteRecebido) {
     await conferirRecebido(pr, !pr.conferido);
     carregar();
+  }
+
+  // "Não recebido": esconde da lista sem apagar da base. Restaurar traz de volta.
+  async function arquivar(pr: PresenteRecebido, arquivado: boolean) {
+    await arquivarRecebido(pr.id, arquivado);
+    await carregar();
+    if (verArquivados) setArquivados(await listarRecebidosArquivados());
+  }
+
+  async function alternarArquivados() {
+    const abrir = !verArquivados;
+    setVerArquivados(abrir);
+    if (abrir) setArquivados(await listarRecebidosArquivados());
   }
 
   async function aprovarRecado(r: Recado, aprovado: boolean) {
@@ -147,39 +167,95 @@ export default function Admin() {
           {aba === "convites" && <AdminConvites />}
 
           {aba === "presentes" && (
-            <div className="overflow-x-auto rounded-2xl border border-lavanda/25 bg-white">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-lavanda-suave text-tinta/70">
-                  <tr>
-                    {["Convidado", "Presente", "Valor", "Mensagem", "Conferido"].map((h) => (
-                      <th key={h} className="px-4 py-3 font-medium">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {recebidos.length === 0 && (
-                    <tr><td colSpan={5} className="px-4 py-8 text-center text-tinta/40">Nenhum presente registrado.</td></tr>
-                  )}
-                  {recebidos.map((r) => (
-                    <tr key={r.id} className="border-t border-lavanda/15">
-                      <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.nome_convidado}</td>
-                      <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.presente_titulo}</td>
-                      <td className="px-4 py-3 font-medium text-ameixa">{brl(Number(r.valor))}</td>
-                      <td className="max-w-sm px-4 py-3 text-tinta/70 [overflow-wrap:anywhere]">{r.mensagem ?? "—"}</td>
-                      <td className="px-4 py-3">
-                        <button
-                          onClick={() => toggleConferido(r)}
-                          className={`rounded-full px-3 py-1 text-xs ${
-                            r.conferido ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/70"
-                          }`}
-                        >
-                          {r.conferido ? "✓ Conferido" : "Marcar conferido"}
-                        </button>
-                      </td>
+            <div className="space-y-4">
+              <div className="overflow-x-auto rounded-2xl border border-lavanda/25 bg-white">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-lavanda-suave text-tinta/70">
+                    <tr>
+                      {["Convidado", "Presente", "Valor", "Mensagem", "Conferido", "Ações"].map((h) => (
+                        <th key={h} className="px-4 py-3 font-medium">{h}</th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {recebidos.length === 0 && (
+                      <tr><td colSpan={6} className="px-4 py-8 text-center text-tinta/40">Nenhum presente registrado.</td></tr>
+                    )}
+                    {recebidos.map((r) => (
+                      <tr key={r.id} className="border-t border-lavanda/15">
+                        <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.nome_convidado}</td>
+                        <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.presente_titulo}</td>
+                        <td className="px-4 py-3 font-medium text-ameixa">{brl(Number(r.valor))}</td>
+                        <td className="max-w-sm px-4 py-3 text-tinta/70 [overflow-wrap:anywhere]">{r.mensagem ?? "—"}</td>
+                        <td className="px-4 py-3">
+                          <button
+                            onClick={() => toggleConferido(r)}
+                            className={`rounded-full px-3 py-1 text-xs ${
+                              r.conferido ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/70"
+                            }`}
+                          >
+                            {r.conferido ? "✓ Conferido" : "Marcar conferido"}
+                          </button>
+                        </td>
+                        <td className="px-4 py-3">
+                          <button
+                            onClick={() => arquivar(r, true)}
+                            title="Não recebi este PIX — esconder da lista (não apaga da base)"
+                            className="eyebrow rounded-full border border-red-300 px-3 py-1 text-[10px] text-red-500 transition hover:bg-red-50"
+                          >
+                            Não recebido
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Não recebidos (arquivados) */}
+              <div>
+                <button
+                  onClick={alternarArquivados}
+                  className="eyebrow text-[11px] text-tinta/50 transition hover:text-ameixa"
+                >
+                  {verArquivados ? "Ocultar não recebidos" : "Ver não recebidos (arquivados)"}
+                </button>
+
+                {verArquivados && (
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-lavanda/25 bg-white/60">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-lavanda-suave/60 text-tinta/60">
+                        <tr>
+                          {["Convidado", "Presente", "Valor", "Mensagem", "Ações"].map((h) => (
+                            <th key={h} className="px-4 py-3 font-medium">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {arquivados.length === 0 && (
+                          <tr><td colSpan={5} className="px-4 py-8 text-center text-tinta/40">Nenhum presente marcado como não recebido.</td></tr>
+                        )}
+                        {arquivados.map((r) => (
+                          <tr key={r.id} className="border-t border-lavanda/15 text-tinta/50 line-through">
+                            <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.nome_convidado}</td>
+                            <td className="max-w-[12rem] px-4 py-3 [overflow-wrap:anywhere]">{r.presente_titulo}</td>
+                            <td className="px-4 py-3">{brl(Number(r.valor))}</td>
+                            <td className="max-w-sm px-4 py-3 [overflow-wrap:anywhere]">{r.mensagem ?? "—"}</td>
+                            <td className="px-4 py-3 no-underline">
+                              <button
+                                onClick={() => arquivar(r, false)}
+                                className="eyebrow rounded-full border border-ameixa/40 px-3 py-1 text-[10px] text-ameixa transition hover:bg-lavanda-suave"
+                              >
+                                Restaurar
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 

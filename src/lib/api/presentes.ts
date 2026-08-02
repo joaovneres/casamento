@@ -46,8 +46,23 @@ export async function listarPresentesRecebidos(): Promise<PresenteRecebido[]> {
   const { data } = await supabase
     .from("presentes_recebidos")
     .select("*")
+    .eq("arquivado", false)
     .order("criado_em", { ascending: false });
   return (data as PresenteRecebido[]) ?? [];
+}
+
+export async function listarRecebidosArquivados(): Promise<PresenteRecebido[]> {
+  const { data } = await supabase
+    .from("presentes_recebidos")
+    .select("*")
+    .eq("arquivado", true)
+    .order("criado_em", { ascending: false });
+  return (data as PresenteRecebido[]) ?? [];
+}
+
+// "Não recebido" (soft delete) / restaurar — não apaga da base.
+export async function arquivarRecebido(id: string, arquivado: boolean) {
+  return supabase.from("presentes_recebidos").update({ arquivado }).eq("id", id);
 }
 
 // Marca o recebimento como conferido e reflete no presente (item de valor fixo).
