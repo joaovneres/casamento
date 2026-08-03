@@ -4,7 +4,15 @@ import type { Recado } from "@/lib/types";
 import { Botao } from "@/components/ui";
 import { CurtirBotao } from "./cards";
 
-export function RecadoModal({ recado, onClose }: { recado: Recado; onClose: () => void }) {
+export function RecadoModal({
+  recado,
+  onClose,
+  curtidasVisiveis = true,
+}: {
+  recado: Recado;
+  onClose: () => void;
+  curtidasVisiveis?: boolean;
+}) {
   useEffect(() => {
     const onEsc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onEsc);
@@ -36,7 +44,7 @@ export function RecadoModal({ recado, onClose }: { recado: Recado; onClose: () =
         </p>
         <div className="mt-5 flex items-center justify-between gap-3">
           <p className="eyebrow min-w-0 text-[11px] text-ameixa/80 [overflow-wrap:anywhere]">— {recado.nome}</p>
-          <CurtirBotao id={recado.id} curtidasIniciais={recado.curtidas} />
+          {curtidasVisiveis && <CurtirBotao id={recado.id} curtidasIniciais={recado.curtidas} />}
         </div>
 
         <Botao className="mt-6 w-full" onClick={onClose}>

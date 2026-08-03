@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Recado } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarRecadosAprovados } from "@/lib/api/recados";
+import { curtidasVisiveis } from "@/lib/api/config";
 import { Secao, TituloSecao } from "@/components/ui";
 import { Carrossel } from "@/components/ui/Carrossel";
 import { FormRecado } from "./FormRecado";
@@ -13,8 +14,10 @@ import { IconeSeta } from "@/components/ui/icons";
 
 export function Mural() {
   const { data, carregando } = useFetch(listarRecadosAprovados);
+  const { data: curtidasOn } = useFetch(curtidasVisiveis);
   const [selecionado, setSelecionado] = useState<Recado | null>(null);
   const recados = data ?? [];
+  const mostrarCurtidas = curtidasOn ?? true;
 
   // Preview do carrossel: 4 recados, depois "ver o mural completo".
   const preview = recados.slice(0, 4);
@@ -35,7 +38,13 @@ export function Mural() {
           <Carrossel>
             {preview.map((r) => (
               <div key={r.id} className="w-[18rem] shrink-0 snap-start">
-                <CardRecado r={r} truncar onClick={() => setSelecionado(r)} className="h-full" />
+                <CardRecado
+                  r={r}
+                  truncar
+                  curtidasVisiveis={mostrarCurtidas}
+                  onClick={() => setSelecionado(r)}
+                  className="h-full"
+                />
               </div>
             ))}
 
@@ -62,7 +71,13 @@ export function Mural() {
         </div>
       )}
 
-      {selecionado && <RecadoModal recado={selecionado} onClose={() => setSelecionado(null)} />}
+      {selecionado && (
+        <RecadoModal
+          recado={selecionado}
+          curtidasVisiveis={mostrarCurtidas}
+          onClose={() => setSelecionado(null)}
+        />
+      )}
     </Secao>
   );
 }

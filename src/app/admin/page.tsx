@@ -10,8 +10,14 @@ import {
   listarPresentesRecebidos,
   listarRecebidosArquivados,
 } from "@/lib/api/presentes";
-import { aprovarRecado as apiAprovarRecado, listarRecados } from "@/lib/api/recados";
+import {
+  aprovarRecado as apiAprovarRecado,
+  definirCurtidasRecado,
+  listarRecados,
+} from "@/lib/api/recados";
+import { curtidasVisiveis, definirCurtidasVisiveis } from "@/lib/api/config";
 import { listarConvites } from "@/lib/api/convites";
+import { IconCoracao } from "@/components/ui/icons";
 
 type Aba = "convites" | "presentes" | "lista" | "recados";
 
@@ -27,16 +33,19 @@ export default function Admin() {
   const [recados, setRecados] = useState<Recado[]>([]);
   const [arquivados, setArquivados] = useState<PresenteRecebido[]>([]);
   const [verArquivados, setVerArquivados] = useState(false);
+  const [curtidasOn, setCurtidasOn] = useState(true);
 
   const carregar = useCallback(async () => {
-    const [c, p, r] = await Promise.all([
+    const [c, p, r, vis] = await Promise.all([
       listarConvites(),
       listarPresentesRecebidos(),
       listarRecados(),
+      curtidasVisiveis(),
     ]);
     setConvites(c);
     setRecebidos(p);
     setRecados(r);
+    setCurtidasOn(vis);
   }, []);
 
   useEffect(() => {
@@ -79,6 +88,22 @@ export default function Admin() {
 
   async function aprovarRecado(r: Recado, aprovado: boolean) {
     await apiAprovarRecado(r.id, aprovado);
+    carregar();
+  }
+
+  // Liga/desliga a exibição das curtidas no site inteiro (otimista).
+  async function alternarCurtidasSite() {
+    const novo = !curtidasOn;
+    setCurtidasOn(novo);
+    const { error } = await definirCurtidasVisiveis(novo);
+    if (error) setCurtidasOn(!novo);
+  }
+
+  // Aumenta/diminui o total de curtidas de um recado (nunca abaixo de 0).
+  async function ajustarCurtidas(r: Recado, delta: number) {
+    const novo = Math.max((r.curtidas ?? 0) + delta, 0);
+    if (novo === r.curtidas) return;
+    await definirCurtidasRecado(r.id, novo);
     carregar();
   }
 
@@ -263,6 +288,25 @@ export default function Admin() {
 
           {aba === "recados" && (
             <div className="space-y-3">
+              {/* Interruptor global: mostra/esconde as curtidas no mural inteiro */}
+              <div className="flex items-center justify-between gap-4 rounded-2xl border border-lavanda/25 bg-white p-4">
+                <div className="min-w-0">
+                  <p className="eyebrow text-[11px] text-tinta/70">Exibir curtidas no site</p>
+                  <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/50">
+                    Liga/desliga o coração de curtir em todos os recados do mural.
+                  </p>
+                </div>
+                <button
+                  onClick={alternarCurtidasSite}
+                  aria-pressed={curtidasOn}
+                  className={`eyebrow shrink-0 rounded-full px-4 py-2 text-[10px] ${
+                    curtidasOn ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/70"
+                  }`}
+                >
+                  {curtidasOn ? "Ativado" : "Desativado"}
+                </button>
+              </div>
+
               {recados.length === 0 && <p className="text-tinta/40">Nenhum recado ainda.</p>}
               {recados.map((r) => (
                 <div
@@ -283,14 +327,38 @@ export default function Admin() {
                     </p>
                   </div>
                   {r.publico ? (
-                    <button
-                      onClick={() => aprovarRecado(r, !r.aprovado)}
-                      className={`eyebrow shrink-0 rounded-full px-4 py-2 text-[10px] ${
-                        r.aprovado ? "bg-salvia/40 text-salvia-escuro" : "bg-ameixa text-offwhite"
-                      }`}
-                    >
-                      {r.aprovado ? "Publicado ✓" : "Aprovar"}
-                    </button>
+                    <div className="flex shrink-0 flex-col items-end gap-2">
+                      <button
+                        onClick={() => aprovarRecado(r, !r.aprovado)}
+                        className={`eyebrow rounded-full px-4 py-2 text-[10px] ${
+                          r.aprovado ? "bg-salvia/40 text-salvia-escuro" : "bg-ameixa text-offwhite"
+                        }`}
+                      >
+                        {r.aprovado ? "Publicado ✓" : "Aprovar"}
+                      </button>
+                      {/* ajuste de curtidas: − total + */}
+                      <div className="flex items-center gap-1.5 rounded-full border border-lavanda/30 bg-lavanda-suave/40 px-2 py-1">
+                        <button
+                          onClick={() => ajustarCurtidas(r, -1)}
+                          disabled={(r.curtidas ?? 0) <= 0}
+                          aria-label="Diminuir curtidas"
+                          className="grid h-5 w-5 place-items-center rounded-full text-base leading-none text-ameixa transition hover:bg-white disabled:opacity-30"
+                        >
+                          −
+                        </button>
+                        <span className="flex items-center gap-1 text-xs tabular-nums text-tinta/70">
+                          <IconCoracao className="h-3 w-3 text-ameixa/70" />
+                          {r.curtidas ?? 0}
+                        </span>
+                        <button
+                          onClick={() => ajustarCurtidas(r, 1)}
+                          aria-label="Aumentar curtidas"
+                          className="grid h-5 w-5 place-items-center rounded-full text-base leading-none text-ameixa transition hover:bg-white"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
                   ) : (
                     <span className="eyebrow shrink-0 rounded-full bg-lavanda-suave px-4 py-2 text-[10px] text-tinta/50">
                       Só p/ noivos

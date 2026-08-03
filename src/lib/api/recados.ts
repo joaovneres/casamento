@@ -42,3 +42,8 @@ export async function listarRecados(): Promise<Recado[]> {
 export async function aprovarRecado(id: string, aprovado: boolean) {
   return supabase.from("recados").update({ aprovado }).eq("id", id);
 }
+
+// Admin ajusta o total de curtidas de um recado (nunca abaixo de 0).
+export async function definirCurtidasRecado(id: string, curtidas: number) {
+  return supabase.from("recados").update({ curtidas: Math.max(curtidas, 0) }).eq("id", id);
+}

@@ -15,6 +15,12 @@ create table if not exists public.recados (
   criado_em timestamptz not null default now()
 );
 
+create table if not exists public.configuracoes (
+  chave text primary key,          -- ex.: 'curtidas_visiveis'
+  valor jsonb not null,            -- ex.: true / false
+  atualizado_em timestamptz not null default now()
+);
+
 create table if not exists public.presentes (
   id uuid primary key default gen_random_uuid(),
   titulo text not null,
@@ -42,8 +48,17 @@ create table if not exists public.presentes_recebidos (
 
 -- ---------- RLS ----------
 alter table public.recados enable row level security;
+alter table public.configuracoes enable row level security;
 alter table public.presentes enable row level security;
 alter table public.presentes_recebidos enable row level security;
+
+-- configuracoes: todos leem; só admin escreve
+drop policy if exists select_config_todos on public.configuracoes;
+create policy select_config_todos on public.configuracoes
+  for select to anon, authenticated using (true);
+drop policy if exists manage_config_auth on public.configuracoes;
+create policy manage_config_auth on public.configuracoes
+  for all to authenticated using (true) with check (true);
 
 -- recados: qualquer um envia; público lê os aprovados; admin lê/edita todos
 drop policy if exists insert_recado_public on public.recados;

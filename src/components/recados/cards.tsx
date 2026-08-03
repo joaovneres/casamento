@@ -38,11 +38,13 @@ export function CardRecado({
   truncar = false,
   onClick,
   className = "",
+  curtidasVisiveis = true,
 }: {
   r: Recado;
   truncar?: boolean;
   onClick?: () => void;
   className?: string;
+  curtidasVisiveis?: boolean;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [cortado, setCortado] = useState(false);
@@ -86,7 +88,7 @@ export function CardRecado({
       {/* nome + curtida ancorados na base */}
       <div className="mt-4 flex items-center justify-between gap-2">
         <p className="eyebrow min-w-0 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">— {r.nome}</p>
-        <CurtirBotao id={r.id} curtidasIniciais={r.curtidas} />
+        {curtidasVisiveis && <CurtirBotao id={r.id} curtidasIniciais={r.curtidas} />}
       </div>
     </div>
   );
