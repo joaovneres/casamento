@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { IconVirar } from "@/components/ui/icons";
+import { IconVirar, IconeSeta } from "@/components/ui/icons";
 
 export type ItemManual = {
   icone: React.ReactNode;
@@ -98,9 +98,9 @@ export function ManualCard({ item }: { item: ItemManual }) {
               type="button"
               onClick={(e) => vai(-1, e)}
               aria-label="Dica anterior"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-ameixa/40 bg-white/60 text-2xl leading-none text-ameixa shadow-sm transition hover:bg-white active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ameixa/40 bg-white/60 text-ameixa shadow-sm transition hover:bg-white active:scale-95"
             >
-              ‹
+              <IconeSeta className="h-5 w-5 rotate-180" />
             </button>
 
             <div className="flex items-center gap-1.5">
@@ -118,9 +118,9 @@ export function ManualCard({ item }: { item: ItemManual }) {
               type="button"
               onClick={(e) => vai(1, e)}
               aria-label="Próxima dica"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-ameixa/40 bg-white/60 text-2xl leading-none text-ameixa shadow-sm transition hover:bg-white active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ameixa/40 bg-white/60 text-ameixa shadow-sm transition hover:bg-white active:scale-95"
             >
-              ›
+              <IconeSeta className="h-5 w-5" />
             </button>
           </div>
 
