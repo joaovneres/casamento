@@ -5,6 +5,7 @@ import type { Recado } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarRecadosAprovados } from "@/lib/api/recados";
 import { Secao, TituloSecao } from "@/components/ui";
+import { Carrossel } from "@/components/ui/Carrossel";
 import { FormRecado } from "./FormRecado";
 import { CardRecado } from "./cards";
 import { RecadoModal } from "./RecadoModal";
@@ -30,10 +31,8 @@ export function Mural() {
 
       {!carregando && preview.length > 0 && (
         <div className="mt-12">
-          {/* trilho do carrossel (arrasta para o lado) */}
-          <div
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
+          {/* trilho do carrossel: arrasta no toque; roda do mouse + setas no desktop */}
+          <Carrossel>
             {preview.map((r) => (
               <div key={r.id} className="w-[18rem] shrink-0 snap-start">
                 <CardRecado r={r} truncar onClick={() => setSelecionado(r)} className="h-full" />
@@ -50,7 +49,7 @@ export function Mural() {
               </span>
               <span className="eyebrow mt-4 text-xs">Ver o mural completo</span>
             </Link>
-          </div>
+          </Carrossel>
 
           <div className="mt-4 text-center">
             <Link

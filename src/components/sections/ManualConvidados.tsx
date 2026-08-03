@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { Secao, TituloSecao } from "@/components/ui";
+import { Carrossel } from "@/components/ui/Carrossel";
 import {
   IconCamera,
   IconCelular,
@@ -123,13 +124,13 @@ export function ManualConvidados() {
       <p className="mx-auto mt-4 max-w-xl text-center font-[family-name:var(--font-corpo)] text-base text-tinta/60">
         Arraste para o lado e toque em cada card para ver as dicas e exemplos.
       </p>
-      <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <Carrossel className="mt-10">
         {itens.map((it) => (
           <div key={it.titulo} className="w-[20rem] shrink-0 snap-start">
             <ManualCard item={it} />
           </div>
         ))}
-      </div>
+      </Carrossel>
     </Secao>
   );
 }

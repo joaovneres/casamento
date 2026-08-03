@@ -5,6 +5,7 @@ import type { Presente } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
 import { listarPresentesAtivos } from "@/lib/api/presentes";
 import { Secao, TituloSecao } from "@/components/ui";
+import { Carrossel } from "@/components/ui/Carrossel";
 import { PixModal } from "./PixModal";
 import { CardPresente } from "./cards";
 import { IconeSeta } from "@/components/ui/icons";
@@ -32,8 +33,8 @@ export function Presentes() {
         </p>
       ) : (
         <div className="mt-12">
-          {/* trilho do carrossel (arrasta para o lado) */}
-          <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* trilho do carrossel: arrasta no toque; roda do mouse + setas no desktop */}
+          <Carrossel>
             {preview.map((p) => (
               <div key={p.id} className="w-[16.5rem] shrink-0 snap-start">
                 <CardPresente p={p} onPresentear={setSelecionado} />
@@ -57,7 +58,7 @@ export function Presentes() {
               </span>
               <span className="eyebrow mt-4 text-xs">Ver a lista completa</span>
             </Link>
-          </div>
+          </Carrossel>
 
           <div className="mt-4 text-center">
             <Link
