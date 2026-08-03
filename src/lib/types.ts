@@ -20,6 +20,7 @@ export type Recado = {
   mensagem: string;
   aprovado: boolean;
   publico: boolean; // false = só para os noivos (não aparece no mural)
+  curtidas: number; // likes do público — ordena o mural (maior primeiro)
   criado_em: string;
 };
 

@@ -1,6 +1,37 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Recado } from "@/lib/types";
+import { useCurtida } from "@/hooks/useCurtida";
+import { IconCoracao } from "@/components/ui/icons";
+
+// Botão de curtida (like). Fica dentro do card clicável, então precisa
+// impedir que o clique/tecla vaze e abra o modal.
+export function CurtirBotao({ id, curtidasIniciais }: { id: string; curtidasIniciais: number }) {
+  const { curtido, curtidas, alternar, ocupado } = useCurtida(id, curtidasIniciais);
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        alternar();
+      }}
+      onKeyDown={(e) => e.stopPropagation()}
+      disabled={ocupado}
+      aria-pressed={curtido}
+      aria-label={curtido ? "Remover curtida" : "Curtir recado"}
+      className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition ${
+        curtido
+          ? "border-ameixa/40 bg-lavanda-suave text-ameixa"
+          : "border-lavanda/30 bg-white/60 text-tinta/50 hover:border-ameixa/30 hover:text-ameixa"
+      }`}
+    >
+      <IconCoracao className={`h-4 w-4 ${curtido ? "fill-current" : ""}`} />
+      {curtidas > 0 && (
+        <span className="font-[family-name:var(--font-corpo)] tabular-nums">{curtidas}</span>
+      )}
+    </button>
+  );
+}
 
 export function CardRecado({
   r,
@@ -46,7 +77,10 @@ export function CardRecado({
       >
         “{r.mensagem}”
       </p>
-      <p className="eyebrow mt-3 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">— {r.nome}</p>
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <p className="eyebrow min-w-0 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">— {r.nome}</p>
+        <CurtirBotao id={r.id} curtidasIniciais={r.curtidas} />
+      </div>
       {clicavel && cortado && (
         <span className="eyebrow mt-3 text-[9px] text-ameixa/70">Ler mensagem completa →</span>
       )}

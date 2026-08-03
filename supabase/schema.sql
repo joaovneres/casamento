@@ -11,6 +11,7 @@ create table if not exists public.recados (
   mensagem text not null,
   aprovado boolean not null default false,
   publico boolean not null default true,   -- false = só para os noivos (não vai ao mural)
+  curtidas int not null default 0,         -- likes do público (via RPC; ordena o mural)
   criado_em timestamptz not null default now()
 );
 
