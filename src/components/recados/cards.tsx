@@ -69,21 +69,25 @@ export function CardRecado({
         clicavel ? "cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-ameixa/40" : ""
       } ${className}`}
     >
-      <p
-        ref={ref}
-        className={`font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80 [overflow-wrap:anywhere] ${
-          truncar ? "line-clamp-5" : ""
-        }`}
-      >
-        “{r.mensagem}”
-      </p>
-      <div className="mt-3 flex items-center justify-between gap-2">
+      {/* mensagem centrada na vertical, mas com texto alinhado à esquerda */}
+      <div className="flex flex-1 flex-col justify-center">
+        <p
+          ref={ref}
+          className={`font-[family-name:var(--font-corpo)] text-lg italic text-tinta/80 [overflow-wrap:anywhere] ${
+            truncar ? "line-clamp-4" : ""
+          }`}
+        >
+          “{r.mensagem}”
+        </p>
+        {clicavel && cortado && (
+          <span className="eyebrow mt-3 text-[9px] text-ameixa/70">Ler mensagem completa →</span>
+        )}
+      </div>
+      {/* nome + curtida ancorados na base */}
+      <div className="mt-4 flex items-center justify-between gap-2">
         <p className="eyebrow min-w-0 text-[10px] text-ameixa/80 [overflow-wrap:anywhere]">— {r.nome}</p>
         <CurtirBotao id={r.id} curtidasIniciais={r.curtidas} />
       </div>
-      {clicavel && cortado && (
-        <span className="eyebrow mt-3 text-[9px] text-ameixa/70">Ler mensagem completa →</span>
-      )}
     </div>
   );
 }
