@@ -42,6 +42,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Barra de rolagem da página na identidade lavanda: fina, arredondada e
+   translúcida (combina sobre qualquer seção); escurece para ameixa no hover. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-lavanda) 70%, transparent) transparent;
+}
+html::-webkit-scrollbar {
+  width: 8px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-lavanda) 70%, transparent);
+  border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ameixa);
+}
+
 /* Rótulos em caixa-alta, estilo convite */
 .eyebrow {
   font-family: var(--font-titulo), serif;
