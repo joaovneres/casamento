@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import type { Presente } from "@/lib/types";
+import { CATEGORIAS_PRESENTE, type Presente } from "@/lib/types";
 import {
   atualizarPresente,
   criarPresente,
@@ -53,6 +53,7 @@ export function AdminPresentes() {
       valor_sugerido: 100,
       valor_fixo: true,
       presenteado: false,
+      destaque: false,
       ativo: true,
       ordem: proximaOrdem,
     });
@@ -97,11 +98,22 @@ export function AdminPresentes() {
                 />
               </Campo>
               <Campo label="Categoria" className="sm:col-span-6">
-                <input
+                <select
                   value={p.categoria ?? ""}
                   onChange={(e) => setCampo(p.id, "categoria", e.target.value || null)}
                   className={inp}
-                />
+                >
+                  <option value="">(sem categoria)</option>
+                  {/* Mantém uma categoria antiga fora da lista, se houver, para não trocá-la sem querer. */}
+                  {(p.categoria && !CATEGORIAS_PRESENTE.includes(p.categoria)
+                    ? [p.categoria, ...CATEGORIAS_PRESENTE]
+                    : CATEGORIAS_PRESENTE
+                  ).map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
               </Campo>
 
               <Campo label="Descrição" className="sm:col-span-6">
@@ -138,6 +150,11 @@ export function AdminPresentes() {
                 label="Ativo (aparece no site)"
                 checked={p.ativo}
                 onChange={(v) => setCampo(p.id, "ativo", v)}
+              />
+              <Check
+                label="Exibir na vitrine da home"
+                checked={p.destaque}
+                onChange={(v) => setCampo(p.id, "destaque", v)}
               />
               <Check
                 label="Valor travado"

@@ -36,15 +36,26 @@ export function CardPresente({
 }) {
   return (
     <div className="flex h-full flex-col items-center rounded-3xl border border-lavanda/25 bg-white/80 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <MidiaPresente src={p.imagem_url} alt={p.titulo} />
-      {p.categoria && (
-        <span className="eyebrow mt-4 text-[9px] text-salvia-escuro">{p.categoria}</span>
-      )}
-      <h3 className="mt-2 font-[family-name:var(--font-titulo)] text-lg text-tinta">{p.titulo}</h3>
-      <p className="mt-2 grow font-[family-name:var(--font-corpo)] text-base text-tinta/70">
-        {p.descricao}
-      </p>
-      <p className="mt-4 font-[family-name:var(--font-titulo)] text-xl text-ameixa">
+      <MidiaPresente
+        src={p.imagem_url}
+        alt={p.titulo}
+        className="h-28 w-28 sm:h-32 sm:w-32"
+      />
+      {/* Categoria fica só no /admin (organização interna) — não é exibida ao público. */}
+      {/* Alturas reservadas: título (2 linhas) e descrição (2 linhas) ficam com o
+          mesmo tamanho em todos os cards, então imagem, título, subtítulo e valor
+          alinham entre os cards da mesma linha, mesmo com quebra de texto. */}
+      <div className="mt-4 flex min-h-[3rem] w-full items-center justify-center">
+        <h3 className="line-clamp-2 font-[family-name:var(--font-titulo)] text-base text-tinta [overflow-wrap:anywhere]">
+          {p.titulo}
+        </h3>
+      </div>
+      <div className="mt-2 flex min-h-[2.5rem] w-full items-start justify-center">
+        <p className="line-clamp-2 font-[family-name:var(--font-corpo)] text-sm text-tinta/70 [overflow-wrap:anywhere]">
+          {p.descricao}
+        </p>
+      </div>
+      <p className="mt-auto pt-4 font-[family-name:var(--font-titulo)] text-lg text-ameixa">
         {p.valor_fixo === false ? "Valor livre" : brl(p.valor_sugerido)}
       </p>
       <Botao className="mt-4 w-full" onClick={() => onPresentear(p)}>

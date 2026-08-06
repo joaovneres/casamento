@@ -12,6 +12,8 @@ export type Presente = {
   // Simbólico: item já foi presenteado. Hoje marcado na conferência do PIX no /admin.
   // TODO: substituir por confirmação automática via integração de pagamento PIX (webhook).
   presenteado: boolean;
+  // true = aparece na vitrine (carrossel) da home. A lista /presentes mostra todos os ativos.
+  destaque: boolean;
 };
 
 export type Recado = {
@@ -55,3 +57,18 @@ export type PresenteRecebido = {
 
 export const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+// Categorias de presente (lista pré-selecionada no /admin). Mantém os valores
+// exatamente como estão no banco. Categoria fica só na organização interna —
+// não é exibida ao público (ver CardPresente).
+export const CATEGORIAS_PRESENTE: string[] = [
+  "Modo Zoeira",
+  "Romântica",
+  "Casa Nova",
+  "Cozinha",
+  "Tech & Casa",
+  "Bem-estar",
+  "Fé & Devoção",
+  "Lua de Mel",
+  "Especial",
+];

@@ -30,29 +30,15 @@ export function Carrossel({
     if (!el) return;
     medir();
 
-    // Roda vertical do mouse/trackpad -> rola na horizontal. Precisa de listener
-    // nativo NÃO passivo: o onWheel do React é passivo e não deixa preventDefault.
-    const aoRolarRoda = (e: WheelEvent) => {
-      if (el.scrollWidth <= el.clientWidth) return; // nada a rolar
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // gesto já é horizontal
-      const max = el.scrollWidth - el.clientWidth;
-      const noFim = el.scrollLeft >= max - 1;
-      const noInicio = el.scrollLeft <= 1;
-      // Nas pontas, deixa a página rolar normalmente (não prende o scroll).
-      if ((e.deltaY > 0 && noFim) || (e.deltaY < 0 && noInicio)) return;
-      el.scrollLeft += e.deltaY;
-      e.preventDefault();
-    };
-    el.addEventListener("wheel", aoRolarRoda, { passive: false });
+    // A roda vertical do mouse NÃO é mais sequestrada: rolar para baixo sempre
+    // rola a PÁGINA (antes prendia o scroll na horizontal e travava a descida).
+    // No desktop a navegação horizontal fica pelas setas; no touch, arrastando.
 
     // Reavalia as pontas quando o trilho muda de tamanho (viewport/fontes).
     const ro = new ResizeObserver(medir);
     ro.observe(el);
 
-    return () => {
-      el.removeEventListener("wheel", aoRolarRoda);
-      ro.disconnect();
-    };
+    return () => ro.disconnect();
   }, [medir]);
 
   const rolar = (dir: 1 | -1) => {

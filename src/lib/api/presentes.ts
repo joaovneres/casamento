@@ -1,6 +1,12 @@
 import { supabase } from "@/lib/supabaseClient";
 import type { Presente, PresenteRecebido } from "@/lib/types";
 
+// Tamanho padrão de página da lista pública de presentes.
+export const PRESENTES_POR_PAGINA = 12;
+
+// Ordenações disponíveis na lista pública.
+export type OrdenacaoPresentes = "mistura" | "menor" | "maior";
+
 // ---------- Público ----------
 export async function listarPresentesAtivos(): Promise<Presente[]> {
   const { data } = await supabase
@@ -9,6 +15,75 @@ export async function listarPresentesAtivos(): Promise<Presente[]> {
     .eq("ativo", true)
     .order("ordem", { ascending: true });
   return (data as Presente[]) ?? [];
+}
+
+// Leitura paginada (página 0-based) via range() do Supabase — a lista tem
+// centenas de itens, então a página /presentes carrega aos poucos.
+// `ordenacao`: "mistura" (ordem embaralhada do seed), "menor"/"maior" preço.
+// Retorna o total (count exato) para o front saber quando parar.
+export async function listarPresentesAtivosPagina(
+  pagina: number,
+  porPagina: number = PRESENTES_POR_PAGINA,
+  ordenacao: OrdenacaoPresentes = "mistura",
+): Promise<{ itens: Presente[]; total: number }> {
+  const de = pagina * porPagina;
+  const ate = de + porPagina - 1;
+  let consulta = supabase
+    .from("presentes")
+    .select("*", { count: "exact" })
+    .eq("ativo", true);
+
+  if (ordenacao === "menor") {
+    consulta = consulta.order("valor_sugerido", { ascending: true });
+  } else if (ordenacao === "maior") {
+    consulta = consulta.order("valor_sugerido", { ascending: false });
+  }
+  // "ordem" sempre entra como critério final (desempate estável).
+  consulta = consulta.order("ordem", { ascending: true }).range(de, ate);
+
+  const { data, count } = await consulta;
+  return { itens: (data as Presente[]) ?? [], total: count ?? 0 };
+}
+
+// Vitrine da home: os presentes marcados como "destaque" no /admin + a cota livre.
+// Se nenhum estiver em destaque, cai nos primeiros por ordem (nunca fica vazia).
+// Evita puxar a lista inteira (centenas de itens) só para o carrossel.
+export async function listarPresentesPreview(
+  limiteFallback = 3,
+): Promise<{ preview: Presente[]; cotaLivre: Presente | null }> {
+  const [{ data: destaques }, { data: livres }] = await Promise.all([
+    supabase
+      .from("presentes")
+      .select("*")
+      .eq("ativo", true)
+      .eq("valor_fixo", true)
+      .eq("destaque", true)
+      .order("ordem", { ascending: true }),
+    supabase
+      .from("presentes")
+      .select("*")
+      .eq("ativo", true)
+      .eq("valor_fixo", false)
+      .order("ordem", { ascending: true })
+      .limit(1),
+  ]);
+
+  let preview = (destaques as Presente[]) ?? [];
+  if (preview.length === 0) {
+    const { data } = await supabase
+      .from("presentes")
+      .select("*")
+      .eq("ativo", true)
+      .eq("valor_fixo", true)
+      .order("ordem", { ascending: true })
+      .limit(limiteFallback);
+    preview = (data as Presente[]) ?? [];
+  }
+
+  return {
+    preview,
+    cotaLivre: ((livres as Presente[]) ?? [])[0] ?? null,
+  };
 }
 
 export async function registrarPresente(entrada: {

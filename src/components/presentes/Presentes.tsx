@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Presente } from "@/lib/types";
 import { useFetch } from "@/hooks/useFetch";
-import { listarPresentesAtivos } from "@/lib/api/presentes";
+import { listarPresentesPreview } from "@/lib/api/presentes";
 import { Secao, TituloSecao } from "@/components/ui";
 import { Carrossel } from "@/components/ui/Carrossel";
 import { PixModal } from "./PixModal";
@@ -11,13 +11,13 @@ import { CardPresente } from "./cards";
 import { IconeSeta } from "@/components/ui/icons";
 
 export function Presentes() {
-  const { data, carregando } = useFetch(listarPresentesAtivos);
+  const { data, carregando } = useFetch(listarPresentesPreview);
   const [selecionado, setSelecionado] = useState<Presente | null>(null);
-  const presentes = data ?? [];
 
   // Preview do carrossel: 3 presentes + a cota livre (valor livre) ao final, depois "ver lista completa".
-  const cotaLivre = presentes.find((p) => p.valor_fixo === false);
-  const preview = presentes.filter((p) => p !== cotaLivre).slice(0, 3);
+  // Busca enxuta na api (não puxa a lista inteira, que tem centenas de itens).
+  const preview = data?.preview ?? [];
+  const cotaLivre = data?.cotaLivre ?? null;
 
   return (
     <Secao id="presentes" className="bg-lavanda-suave">
