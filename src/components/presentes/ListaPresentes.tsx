@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Presente } from "@/lib/types";
 import {
   listarPresentesAtivosPagina,
+  buscarCotaLivre,
   type OrdenacaoPresentes,
 } from "@/lib/api/presentes";
 import { Botao } from "@/components/ui";
@@ -23,6 +24,7 @@ export function ListaPresentes() {
   const [pagina, setPagina] = useState(0);
   const [ordenacao, setOrdenacao] = useState<OrdenacaoPresentes>("mistura");
   const [carregando, setCarregando] = useState(true);
+  const [cotaLivre, setCotaLivre] = useState<Presente | null>(null);
   const [selecionado, setSelecionado] = useState<Presente | null>(null);
 
   const carregar = useCallback(
@@ -41,6 +43,11 @@ export function ListaPresentes() {
   useEffect(() => {
     carregar(0, ordenacao);
   }, [carregar, ordenacao]);
+
+  // A cota livre é fixada como último card da lista (não entra na paginação).
+  useEffect(() => {
+    buscarCotaLivre().then(setCotaLivre);
+  }, []);
 
   const temMais = itens.length < total;
 
@@ -72,16 +79,14 @@ export function ListaPresentes() {
       ) : (
         <>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {/* Cota livre sempre como primeiro card da lista. */}
+            {cotaLivre && (
+              <CardPresente key={cotaLivre.id} p={cotaLivre} onPresentear={setSelecionado} />
+            )}
             {itens.map((p) => (
               <CardPresente key={p.id} p={p} onPresentear={setSelecionado} />
             ))}
           </div>
-
-          {total > 0 && (
-            <p className="mt-8 text-center font-[family-name:var(--font-corpo)] text-sm text-tinta/50">
-              Mostrando {itens.length} de {total} presentes
-            </p>
-          )}
 
           {temMais && (
             <div className="mt-6 text-center">

@@ -1,9 +1,11 @@
 "use client";
+import { useEffect, useState } from "react";
 import { brl, type Presente } from "@/lib/types";
 import { Botao } from "@/components/ui";
 import { IconePresenteDefault } from "@/components/ui/icons";
 
-// Mostra a imagem do presente quando houver; senão, o ícone padrão no círculo lavanda.
+// Mostra a imagem do presente quando houver; senão (ou se a imagem falhar ao
+// carregar), o ícone padrão no círculo lavanda.
 export function MidiaPresente({
   src,
   alt,
@@ -13,9 +15,20 @@ export function MidiaPresente({
   alt: string;
   className?: string;
 }) {
-  if (src) {
+  const [erro, setErro] = useState(false);
+  // Reseta o fallback quando a imagem muda (o componente é reaproveitado entre cards).
+  useEffect(() => setErro(false), [src]);
+
+  if (src && !erro) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={`${className} rounded-full object-cover`} />;
+    return (
+      <img
+        src={src}
+        alt={alt}
+        onError={() => setErro(true)}
+        className={`${className} rounded-full object-cover`}
+      />
+    );
   }
   return (
     <div className={`${className} flex items-center justify-center rounded-full bg-lavanda-suave text-ameixa`}>

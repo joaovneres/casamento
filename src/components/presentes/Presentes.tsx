@@ -35,18 +35,18 @@ export function Presentes() {
         <div className="mt-12">
           {/* trilho do carrossel: arrasta no toque; roda do mouse + setas no desktop */}
           <Carrossel>
-            {preview.map((p) => (
-              <div key={p.id} className="w-[16.5rem] shrink-0 snap-start">
-                <CardPresente p={p} onPresentear={setSelecionado} />
-              </div>
-            ))}
-
-            {/* cota livre sempre ao final do preview */}
+            {/* cota livre sempre como primeiro card do preview */}
             {cotaLivre && (
               <div className="w-[16.5rem] shrink-0 snap-start">
                 <CardPresente p={cotaLivre} onPresentear={setSelecionado} />
               </div>
             )}
+
+            {preview.map((p) => (
+              <div key={p.id} className="w-[16.5rem] shrink-0 snap-start">
+                <CardPresente p={p} onPresentear={setSelecionado} />
+              </div>
+            ))}
 
             {/* card final: leva à lista completa */}
             <Link

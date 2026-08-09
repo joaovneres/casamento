@@ -28,10 +28,13 @@ export async function listarPresentesAtivosPagina(
 ): Promise<{ itens: Presente[]; total: number }> {
   const de = pagina * porPagina;
   const ate = de + porPagina - 1;
+  // valor_fixo=true: a cota livre (valor_fixo=false) não entra na grade paginada
+  // porque é sempre fixada como card ao final da lista (ver ListaPresentes).
   let consulta = supabase
     .from("presentes")
     .select("*", { count: "exact" })
-    .eq("ativo", true);
+    .eq("ativo", true)
+    .eq("valor_fixo", true);
 
   if (ordenacao === "menor") {
     consulta = consulta.order("valor_sugerido", { ascending: true });
@@ -84,6 +87,19 @@ export async function listarPresentesPreview(
     preview,
     cotaLivre: ((livres as Presente[]) ?? [])[0] ?? null,
   };
+}
+
+// Busca a cota livre (valor_fixo=false) para fixar o card de "valor livre" ao
+// final da lista completa. Retorna null se não houver item de valor livre.
+export async function buscarCotaLivre(): Promise<Presente | null> {
+  const { data } = await supabase
+    .from("presentes")
+    .select("*")
+    .eq("ativo", true)
+    .eq("valor_fixo", false)
+    .order("ordem", { ascending: true })
+    .limit(1);
+  return ((data as Presente[]) ?? [])[0] ?? null;
 }
 
 export async function registrarPresente(entrada: {
