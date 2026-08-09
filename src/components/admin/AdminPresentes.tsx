@@ -47,7 +47,7 @@ export function AdminPresentes() {
     const proximaOrdem = Math.max(0, ...lista.map((p) => p.ordem)) + 1;
     await criarPresente({
       titulo: "Novo presente",
-      descricao: "",
+      descricao: null,
       imagem_url: null,
       categoria: null,
       valor_sugerido: 100,
@@ -116,13 +116,17 @@ export function AdminPresentes() {
                 </select>
               </Campo>
 
-              <Campo label="Descrição" className="sm:col-span-6">
-                <input
-                  value={p.descricao ?? ""}
-                  onChange={(e) => setCampo(p.id, "descricao", e.target.value || null)}
-                  className={inp}
-                />
-              </Campo>
+              {/* Descrição só existe no item de valor livre — vira a explicação
+                  exibida ao abrir o card de valor livre. Presentes fixos não têm. */}
+              {p.valor_fixo === false && (
+                <Campo label="Explicação (aparece ao abrir o card de valor livre)" className="sm:col-span-6">
+                  <input
+                    value={p.descricao ?? ""}
+                    onChange={(e) => setCampo(p.id, "descricao", e.target.value || null)}
+                    className={inp}
+                  />
+                </Campo>
+              )}
               <Campo label="Imagem (URL) — vazio usa ícone padrão" className="sm:col-span-4">
                 <div className="flex items-center gap-2">
                   <MidiaPresente src={p.imagem_url} alt={p.titulo} className="h-9 w-9 shrink-0" />
