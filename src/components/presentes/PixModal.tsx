@@ -107,8 +107,15 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
         ) : (
           <>
             {valorLivre ? (
-              <label className="mt-5 block">
-                <span className="eyebrow text-[10px] text-tinta/60">Valor do presente</span>
+              <>
+                {/* Explicação exibida apenas ao abrir o card de valor livre. */}
+                {presente.descricao && (
+                  <p className="mt-5 rounded-2xl bg-lavanda-suave/60 p-4 text-center font-[family-name:var(--font-corpo)] text-sm leading-relaxed text-tinta/80">
+                    {presente.descricao}
+                  </p>
+                )}
+                <label className="mt-4 block">
+                  <span className="eyebrow text-[10px] text-tinta/60">Valor do presente</span>
                 <div className="mt-1 flex items-center rounded-xl border border-lavanda/40 bg-white px-3">
                   <span className="text-tinta/60">R$</span>
                   <input
@@ -118,10 +125,11 @@ export function PixModal({ presente, onClose }: { presente: Presente; onClose: (
                     className="w-full bg-transparent px-2 py-2.5 text-lg text-tinta outline-none"
                   />
                 </div>
-                <span className="mt-1 block font-[family-name:var(--font-corpo)] text-sm text-salvia-escuro">
-                  Escolha o valor que quiser presentear 
-                </span>
-              </label>
+                  <span className="mt-1 block font-[family-name:var(--font-corpo)] text-sm text-salvia-escuro">
+                    Escolha o valor que quiser presentear
+                  </span>
+                </label>
+              </>
             ) : (
               <div className="mt-5">
                 <span className="eyebrow text-[10px] text-tinta/60">Valor do presente</span>

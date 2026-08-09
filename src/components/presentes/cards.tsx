@@ -55,18 +55,12 @@ export function CardPresente({
         className="h-28 w-28 sm:h-32 sm:w-32"
       />
       {/* Categoria fica só no /admin (organização interna) — não é exibida ao público. */}
-      {/* Alturas reservadas: título (2 linhas) e descrição (2 linhas) ficam com o
-          mesmo tamanho em todos os cards, então imagem, título, subtítulo e valor
-          alinham entre os cards da mesma linha, mesmo com quebra de texto. */}
+      {/* Altura reservada do título (2 linhas) para que imagem, título e valor
+          alinhem entre os cards da mesma linha, mesmo com quebra de texto. */}
       <div className="mt-4 flex min-h-[3rem] w-full items-center justify-center">
         <h3 className="line-clamp-2 font-[family-name:var(--font-titulo)] text-base text-tinta [overflow-wrap:anywhere]">
           {p.titulo}
         </h3>
-      </div>
-      <div className="mt-2 flex min-h-[2.5rem] w-full items-start justify-center">
-        <p className="line-clamp-2 font-[family-name:var(--font-corpo)] text-sm text-tinta/70 [overflow-wrap:anywhere]">
-          {p.descricao}
-        </p>
       </div>
       <p className="mt-auto pt-4 font-[family-name:var(--font-titulo)] text-lg text-ameixa">
         {p.valor_fixo === false ? "Valor livre" : brl(p.valor_sugerido)}
