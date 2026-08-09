@@ -20,14 +20,23 @@ export async function listarPresentesAtivos(): Promise<Presente[]> {
 // Leitura paginada (página 0-based) via range() do Supabase — a lista tem
 // centenas de itens, então a página /presentes carrega aos poucos.
 // `ordenacao`: "mistura" (ordem embaralhada do seed), "menor"/"maior" preço.
+// `reservadosPrimeiraPagina`: vagas ocupadas por cards fixos (ex.: a cota livre
+//   fixada no início da grade) — a 1ª página busca esse tanto a menos para que
+//   o total exibido feche em linhas pares (múltiplos de `porPagina`), sem
+//   sobrar um card solto na grade de 2/4 colunas.
 // Retorna o total (count exato) para o front saber quando parar.
 export async function listarPresentesAtivosPagina(
   pagina: number,
   porPagina: number = PRESENTES_POR_PAGINA,
   ordenacao: OrdenacaoPresentes = "mistura",
+  reservadosPrimeiraPagina = 0,
 ): Promise<{ itens: Presente[]; total: number }> {
-  const de = pagina * porPagina;
-  const ate = de + porPagina - 1;
+  // A 1ª página cede `reservados` vagas aos cards fixos; as seguintes voltam ao
+  // tamanho cheio, mantendo os offsets contínuos (sem pular nem repetir itens).
+  const primeira = Math.max(1, porPagina - reservadosPrimeiraPagina);
+  const de = pagina === 0 ? 0 : primeira + (pagina - 1) * porPagina;
+  const qtd = pagina === 0 ? primeira : porPagina;
+  const ate = de + qtd - 1;
   // valor_fixo=true: a cota livre (valor_fixo=false) não entra na grade paginada
   // porque é sempre fixada como card ao final da lista (ver ListaPresentes).
   let consulta = supabase

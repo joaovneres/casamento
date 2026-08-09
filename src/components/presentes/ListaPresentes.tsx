@@ -30,7 +30,9 @@ export function ListaPresentes() {
   const carregar = useCallback(
     async (p: number, ordem: OrdenacaoPresentes) => {
       setCarregando(true);
-      const { itens: novos, total } = await listarPresentesAtivosPagina(p, undefined, ordem);
+      // Reserva 1 vaga na 1ª página para o card fixo de valor livre, para o
+      // total exibido fechar em linhas pares (12, 24, 36...) nas grades 2/4 col.
+      const { itens: novos, total } = await listarPresentesAtivosPagina(p, undefined, ordem, 1);
       setItens((prev) => (p === 0 ? novos : [...prev, ...novos]));
       setTotal(total);
       setPagina(p);
