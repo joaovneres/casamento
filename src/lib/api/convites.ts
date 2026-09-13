@@ -25,7 +25,7 @@ export async function responderConvite(
 export async function listarConvites(): Promise<Convite[]> {
   const { data } = await supabase
     .from("convites")
-    .select("id, codigo, rotulo, enviado, criado_em, convidados(id, nome, confirmado, tipo, respondido_em, ordem)")
+    .select("id, codigo, rotulo, telefone, enviado, criado_em, convidados(id, nome, confirmado, tipo, respondido_em, ordem)")
     .order("criado_em", { ascending: false });
   const convites = (data as Convite[]) ?? [];
   // ordena convidados por ordem/nome
