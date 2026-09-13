@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabaseClient";
-import type { Convite, Convidado } from "@/lib/types";
+import type { Convite, Convidado, TipoConvidado } from "@/lib/types";
 
 // ---------- Público (via RPC — não expõe as tabelas) ----------
 export async function buscarConvite(codigo: string): Promise<Convite | null> {
@@ -25,7 +25,7 @@ export async function responderConvite(
 export async function listarConvites(): Promise<Convite[]> {
   const { data } = await supabase
     .from("convites")
-    .select("id, codigo, rotulo, enviado, criado_em, convidados(id, nome, confirmado, respondido_em, ordem)")
+    .select("id, codigo, rotulo, enviado, criado_em, convidados(id, nome, confirmado, tipo, respondido_em, ordem)")
     .order("criado_em", { ascending: false });
   const convites = (data as Convite[]) ?? [];
   // ordena convidados por ordem/nome
@@ -57,8 +57,13 @@ export async function marcarConviteEnviado(id: string, enviado: boolean) {
   return supabase.from("convites").update({ enviado }).eq("id", id);
 }
 
-export async function adicionarConvidado(convite_id: string, nome: string, ordem: number) {
-  return supabase.from("convidados").insert({ convite_id, nome: nome.trim(), ordem });
+export async function adicionarConvidado(
+  convite_id: string,
+  nome: string,
+  ordem: number,
+  tipo: TipoConvidado = "adulto",
+) {
+  return supabase.from("convidados").insert({ convite_id, nome: nome.trim(), ordem, tipo });
 }
 
 export async function atualizarConvidado(id: string, campos: Partial<Convidado>) {

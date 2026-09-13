@@ -1,8 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import type { Convite } from "@/lib/types";
+import type { Convite, TipoConvidado } from "@/lib/types";
+import { TIPOS_CONVIDADO } from "@/lib/types";
 import {
   adicionarConvidado,
+  atualizarConvidado,
   criarConvite,
   excluirConvidado,
   excluirConvite,
@@ -18,6 +20,7 @@ export function AdminConvites() {
   const [carregando, setCarregando] = useState(true);
   const [novoRotulo, setNovoRotulo] = useState("");
   const [novoNome, setNovoNome] = useState<Record<string, string>>({});
+  const [novoTipo, setNovoTipo] = useState<Record<string, TipoConvidado>>({});
   const [copiado, setCopiado] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busca, setBusca] = useState("");
@@ -41,9 +44,20 @@ export function AdminConvites() {
   async function adicionar(conviteId: string, qtd: number) {
     const nome = (novoNome[conviteId] || "").trim();
     if (!nome) return;
-    await adicionarConvidado(conviteId, nome, qtd + 1);
+    await adicionarConvidado(conviteId, nome, qtd + 1, novoTipo[conviteId] ?? "adulto");
     setNovoNome((s) => ({ ...s, [conviteId]: "" }));
     carregar();
+  }
+
+  async function mudarTipo(id: string, tipo: TipoConvidado) {
+    // atualização otimista para resposta imediata
+    setConvites((lista) =>
+      lista.map((c) => ({
+        ...c,
+        convidados: c.convidados.map((g) => (g.id === id ? { ...g, tipo } : g)),
+      })),
+    );
+    await atualizarConvidado(id, { tipo });
   }
 
   async function toggleEnviado(c: Convite) {
@@ -77,9 +91,15 @@ export function AdminConvites() {
   const enviados = convites.filter((c) => c.enviado).length;
   const pessoas = convites.flatMap((c) => c.convidados);
   const totalConvidados = pessoas.length;
-  const confirmados = pessoas.filter((g) => g.confirmado === true).length;
+  const confirmadosLista = pessoas.filter((g) => g.confirmado === true);
+  const confirmados = confirmadosLista.length;
   const recusaram = pessoas.filter((g) => g.confirmado === false).length;
   const pendentes = pessoas.filter((g) => g.confirmado == null).length;
+
+  // Quebra por tipo entre os confirmados (planejamento de buffet)
+  const confAdultos = confirmadosLista.filter((g) => (g.tipo ?? "adulto") === "adulto").length;
+  const confMeia = confirmadosLista.filter((g) => g.tipo === "meia").length;
+  const confGratis = confirmadosLista.filter((g) => g.tipo === "gratis").length;
 
   // ----- Filtro/busca da listagem -----
   const q = busca.trim().toLowerCase();
@@ -140,6 +160,13 @@ export function AdminConvites() {
         <Metric titulo="Confirmados" valor={`${confirmados}`} destaque />
         <Metric titulo="Não vão" valor={`${recusaram}`} />
         <Metric titulo="Pendentes" valor={`${pendentes}`} />
+      </div>
+
+      {/* Quebra por tipo entre os confirmados (buffet) */}
+      <div className="mt-3 grid grid-cols-3 gap-3">
+        <Metric titulo="Adultos (confirm.)" valor={`${confAdultos}`} />
+        <Metric titulo="Crianças meia (confirm.)" valor={`${confMeia}`} />
+        <Metric titulo="Crianças não pagam (confirm.)" valor={`${confGratis}`} />
       </div>
 
       {/* Filtros + busca */}
@@ -216,6 +243,10 @@ export function AdminConvites() {
                   <li key={g.id} className="flex items-center justify-between gap-3 py-2">
                     <span className="min-w-0 text-sm text-tinta [overflow-wrap:anywhere]">{g.nome}</span>
                     <div className="flex items-center gap-3">
+                      <SeletorTipo
+                        valor={g.tipo ?? "adulto"}
+                        onChange={(t) => mudarTipo(g.id, t)}
+                      />
                       <StatusChip confirmado={g.confirmado} />
                       <button
                         onClick={() => removerConvidado(g.id)}
@@ -229,13 +260,17 @@ export function AdminConvites() {
                 ))}
               </ul>
 
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
                 <input
                   value={novoNome[c.id] ?? ""}
                   onChange={(e) => setNovoNome((s) => ({ ...s, [c.id]: e.target.value }))}
                   onKeyDown={(e) => e.key === "Enter" && adicionar(c.id, c.convidados.length)}
                   placeholder="Adicionar pessoa…"
-                  className="grow rounded-lg border border-lavanda/40 bg-white px-3 py-2 text-sm text-tinta outline-none focus:border-ameixa/60"
+                  className="min-w-[10rem] grow rounded-lg border border-lavanda/40 bg-white px-3 py-2 text-sm text-tinta outline-none focus:border-ameixa/60"
+                />
+                <SeletorTipo
+                  valor={novoTipo[c.id] ?? "adulto"}
+                  onChange={(t) => setNovoTipo((s) => ({ ...s, [c.id]: t }))}
                 />
                 <button
                   onClick={() => adicionar(c.id, c.convidados.length)}
@@ -264,6 +299,33 @@ function Metric({ titulo, valor, destaque }: { titulo: string; valor: string; de
         {valor}
       </p>
     </div>
+  );
+}
+
+function SeletorTipo({
+  valor,
+  onChange,
+}: {
+  valor: TipoConvidado;
+  onChange: (t: TipoConvidado) => void;
+}) {
+  return (
+    <select
+      value={valor}
+      onChange={(e) => onChange(e.target.value as TipoConvidado)}
+      title="Adulto (paga integral), criança que paga meia ou criança que não paga"
+      className={`rounded-full border px-3 py-1 text-xs outline-none transition focus:border-ameixa/60 ${
+        valor === "adulto"
+          ? "border-lavanda/40 bg-white text-tinta/70"
+          : "border-lavanda/40 bg-lavanda-suave text-ameixa"
+      }`}
+    >
+      {TIPOS_CONVIDADO.map((t) => (
+        <option key={t.id} value={t.id}>
+          {t.label}
+        </option>
+      ))}
+    </select>
   );
 }
 

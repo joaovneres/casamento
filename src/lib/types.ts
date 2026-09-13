@@ -26,10 +26,21 @@ export type Recado = {
   criado_em: string;
 };
 
+// Planejamento interno dos noivos (orçamento/buffet). Não é exposto ao público.
+// adulto = pagante integral | meia = criança paga meia | gratis = criança não pagante
+export type TipoConvidado = "adulto" | "meia" | "gratis";
+
+export const TIPOS_CONVIDADO: { id: TipoConvidado; label: string; curto: string }[] = [
+  { id: "adulto", label: "Adulto", curto: "Adulto" },
+  { id: "meia", label: "Criança (paga meia)", curto: "Meia" },
+  { id: "gratis", label: "Criança (não paga)", curto: "Não paga" },
+];
+
 export type Convidado = {
   id: string;
   nome: string;
   confirmado: boolean | null; // null = pendente | true = vai | false = não vai
+  tipo?: TipoConvidado; // padrão "adulto" (ver TIPOS_CONVIDADO)
   respondido_em?: string | null;
   ordem?: number;
 };
