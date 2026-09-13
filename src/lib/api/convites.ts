@@ -57,6 +57,10 @@ export async function marcarConviteEnviado(id: string, enviado: boolean) {
   return supabase.from("convites").update({ enviado }).eq("id", id);
 }
 
+export async function atualizarConvite(id: string, campos: Partial<Convite>) {
+  return supabase.from("convites").update(campos).eq("id", id);
+}
+
 export async function adicionarConvidado(
   convite_id: string,
   nome: string,
