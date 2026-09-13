@@ -213,6 +213,15 @@ export function AdminConvites() {
                   >
                     {c.codigo} {copiado === c.codigo ? "✓" : "⧉"}
                   </button>
+                  {c.telefone && (
+                    <a
+                      href={`tel:${c.telefone.replace(/[^0-9+]/g, "")}`}
+                      title="Ligar/enviar mensagem"
+                      className="text-xs text-tinta/50 transition hover:text-ameixa"
+                    >
+                      {c.telefone}
+                    </a>
+                  )}
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-tinta/50">
