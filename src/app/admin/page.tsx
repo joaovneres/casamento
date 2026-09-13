@@ -108,7 +108,7 @@ export default function Admin() {
   }
 
   if (logado === null) {
-    return <div className="grid min-h-screen place-items-center text-tinta/50">Carregando…</div>;
+    return <div className="grid min-h-screen place-items-center text-tinta/70">Carregando…</div>;
   }
 
   if (!logado) {
@@ -180,7 +180,7 @@ export default function Admin() {
               key={a.id}
               onClick={() => setAba(a.id)}
               className={`eyebrow rounded-t-lg px-4 py-2.5 text-[11px] transition ${
-                aba === a.id ? "bg-lavanda-suave text-ameixa" : "text-tinta/50 hover:text-ameixa"
+                aba === a.id ? "bg-lavanda-suave text-ameixa" : "text-tinta/70 hover:text-ameixa"
               }`}
             >
               {a.label} {a.n > 0 && `(${a.n})`}
@@ -195,7 +195,7 @@ export default function Admin() {
             <div className="space-y-4">
               <div className="overflow-x-auto rounded-2xl border border-lavanda/25 bg-white">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-lavanda-suave text-tinta/70">
+                  <thead className="bg-lavanda-suave text-tinta/80">
                     <tr>
                       {["Convidado", "Presente", "Valor", "Mensagem", "Conferido", "Ações"].map((h) => (
                         <th key={h} className="px-4 py-3 font-medium">{h}</th>
@@ -204,7 +204,7 @@ export default function Admin() {
                   </thead>
                   <tbody>
                     {recebidos.length === 0 && (
-                      <tr><td colSpan={6} className="px-4 py-8 text-center text-tinta/40">Nenhum presente registrado.</td></tr>
+                      <tr><td colSpan={6} className="px-4 py-8 text-center text-tinta/60">Nenhum presente registrado.</td></tr>
                     )}
                     {recebidos.map((r) => (
                       <tr key={r.id} className="border-t border-lavanda/15">
@@ -216,7 +216,7 @@ export default function Admin() {
                           <button
                             onClick={() => toggleConferido(r)}
                             className={`rounded-full px-3 py-1 text-xs ${
-                              r.conferido ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/70"
+                              r.conferido ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/80"
                             }`}
                           >
                             {r.conferido ? "✓ Conferido" : "Marcar conferido"}
@@ -241,7 +241,7 @@ export default function Admin() {
               <div>
                 <button
                   onClick={alternarArquivados}
-                  className="eyebrow text-[11px] text-tinta/50 transition hover:text-ameixa"
+                  className="eyebrow text-[11px] text-tinta/70 transition hover:text-ameixa"
                 >
                   {verArquivados ? "Ocultar não recebidos" : "Ver não recebidos (arquivados)"}
                 </button>
@@ -258,7 +258,7 @@ export default function Admin() {
                       </thead>
                       <tbody>
                         {arquivados.length === 0 && (
-                          <tr><td colSpan={5} className="px-4 py-8 text-center text-tinta/40">Nenhum presente marcado como não recebido.</td></tr>
+                          <tr><td colSpan={5} className="px-4 py-8 text-center text-tinta/60">Nenhum presente marcado como não recebido.</td></tr>
                         )}
                         {arquivados.map((r) => (
                           <tr key={r.id} className="border-t border-lavanda/15 text-tinta/50 line-through">
@@ -292,7 +292,7 @@ export default function Admin() {
               <div className="flex items-center justify-between gap-4 rounded-2xl border border-lavanda/25 bg-white p-4">
                 <div className="min-w-0">
                   <p className="eyebrow text-[11px] text-tinta/70">Exibir curtidas no site</p>
-                  <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/50">
+                  <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/70">
                     Liga/desliga o coração de curtir em todos os recados do mural.
                   </p>
                 </div>
@@ -300,14 +300,14 @@ export default function Admin() {
                   onClick={alternarCurtidasSite}
                   aria-pressed={curtidasOn}
                   className={`eyebrow shrink-0 rounded-full px-4 py-2 text-[10px] ${
-                    curtidasOn ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/70"
+                    curtidasOn ? "bg-salvia/40 text-salvia-escuro" : "bg-champanhe text-tinta/80"
                   }`}
                 >
                   {curtidasOn ? "Ativado" : "Desativado"}
                 </button>
               </div>
 
-              {recados.length === 0 && <p className="text-tinta/40">Nenhum recado ainda.</p>}
+              {recados.length === 0 && <p className="text-tinta/60">Nenhum recado ainda.</p>}
               {recados.map((r) => (
                 <div
                   key={r.id}
@@ -360,7 +360,7 @@ export default function Admin() {
                       </div>
                     </div>
                   ) : (
-                    <span className="eyebrow shrink-0 rounded-full bg-lavanda-suave px-4 py-2 text-[10px] text-tinta/50">
+                    <span className="eyebrow shrink-0 rounded-full bg-lavanda-suave px-4 py-2 text-[10px] text-tinta/80">
                       Só p/ noivos
                     </span>
                   )}
@@ -377,7 +377,7 @@ export default function Admin() {
 function Card({ titulo, valor }: { titulo: string; valor: string }) {
   return (
     <div className="rounded-2xl border border-lavanda/25 bg-white p-5">
-      <p className="eyebrow text-[10px] text-tinta/50">{titulo}</p>
+      <p className="eyebrow text-[11px] text-tinta/70">{titulo}</p>
       <p className="mt-2 font-[family-name:var(--font-titulo)] text-2xl text-ameixa">{valor}</p>
     </div>
   );
