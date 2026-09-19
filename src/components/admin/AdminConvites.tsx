@@ -20,6 +20,24 @@ import { ModalConfirmar } from "./ModalConfirmar";
 
 type Filtro = "todos" | "nao_enviados" | "enviados" | "pendentes" | "confirmados" | "recusados";
 
+// Base considerada no painel "Por tipo de convidado" (quantos adultos, meias e
+// não pagantes). Confirmados é o padrão: é o número que vai para o buffet.
+type BaseTipos = "confirmados" | "todos" | "pendentes" | "recusados";
+
+const BASES_TIPOS: { id: BaseTipos; label: string }[] = [
+  { id: "confirmados", label: "Confirmados" },
+  { id: "todos", label: "Todos os convidados" },
+  { id: "pendentes", label: "Pendentes" },
+  { id: "recusados", label: "Não vão" },
+];
+
+// Rótulo no plural para os cards de contagem (TIPOS_CONVIDADO usa singular).
+const PLURAL_TIPO: Record<TipoConvidado, string> = {
+  adulto: "Adultos",
+  meia: "Crianças (meia)",
+  gratis: "Crianças (não pagam)",
+};
+
 export function AdminConvites() {
   const [convites, setConvites] = useState<Convite[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -29,6 +47,7 @@ export function AdminConvites() {
   const [copiado, setCopiado] = useState<string | null>(null);
   const [copiadoTexto, setCopiadoTexto] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<Filtro>("todos");
+  const [baseTipos, setBaseTipos] = useState<BaseTipos>("confirmados");
   const [busca, setBusca] = useState("");
   // modais de editar família e confirmar exclusão
   const [conviteEdit, setConviteEdit] = useState<Convite | null>(null);
@@ -147,10 +166,17 @@ export function AdminConvites() {
   const recusaram = pessoas.filter((g) => g.confirmado === false).length;
   const pendentes = pessoas.filter((g) => g.confirmado == null).length;
 
-  // Quebra por tipo entre os confirmados (planejamento de buffet)
-  const confAdultos = confirmadosLista.filter((g) => (g.tipo ?? "adulto") === "adulto").length;
-  const confMeia = confirmadosLista.filter((g) => g.tipo === "meia").length;
-  const confGratis = confirmadosLista.filter((g) => g.tipo === "gratis").length;
+  // Quebra por tipo (planejamento de buffet) na base escolhida em BASES_TIPOS
+  const pessoasBase =
+    baseTipos === "todos"
+      ? pessoas
+      : baseTipos === "confirmados"
+        ? confirmadosLista
+        : baseTipos === "pendentes"
+          ? pessoas.filter((g) => g.confirmado == null)
+          : pessoas.filter((g) => g.confirmado === false);
+  const contarTipo = (t: TipoConvidado) =>
+    pessoasBase.filter((g) => (g.tipo ?? "adulto") === t).length;
 
   // ----- Filtro/busca da listagem -----
   const q = busca.trim().toLowerCase();
@@ -274,11 +300,34 @@ export function AdminConvites() {
         <Metric titulo="Pendentes" valor={`${pendentes}`} />
       </div>
 
-      {/* Quebra por tipo entre os confirmados (buffet) */}
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        <Metric titulo="Adultos (confirm.)" valor={`${confAdultos}`} />
-        <Metric titulo="Crianças meia (confirm.)" valor={`${confMeia}`} />
-        <Metric titulo="Crianças não pagam (confirm.)" valor={`${confGratis}`} />
+      {/* Quebra por tipo de convidado (buffet), na base escolhida */}
+      <div className="mt-3 rounded-2xl border border-lavanda/25 bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="eyebrow text-[11px] text-ameixa">Por tipo de convidado</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Quem contar na quebra por tipo">
+            {BASES_TIPOS.map((b) => (
+              <button
+                key={b.id}
+                onClick={() => setBaseTipos(b.id)}
+                aria-pressed={baseTipos === b.id}
+                className={`eyebrow rounded-full px-3 py-1 text-[10px] transition ${
+                  baseTipos === b.id
+                    ? "bg-ameixa text-offwhite"
+                    : "bg-lavanda-suave text-tinta/80 hover:text-ameixa"
+                }`}
+              >
+                {b.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Metric titulo="Total" valor={`${pessoasBase.length}`} destaque />
+          {TIPOS_CONVIDADO.map((t) => (
+            <Metric key={t.id} titulo={PLURAL_TIPO[t.id]} valor={`${contarTipo(t.id)}`} />
+          ))}
+        </div>
       </div>
 
       {/* Filtros + busca */}
