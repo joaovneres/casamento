@@ -219,6 +219,8 @@ export function AdminConvites() {
             <p className="font-[family-name:var(--font-corpo)] text-sm text-tinta/70">
               Este é o texto copiado no botão <strong className="text-tinta">Copiar texto</strong> de
               cada convite. Use os marcadores abaixo — eles são trocados pelos dados de cada família.
+              Marcadores com barra, como <strong className="text-tinta">[você|vocês]</strong>, usam a
+              primeira opção em convites de uma pessoa e a segunda quando há mais de um convidado.
             </p>
 
             <div className="mt-3 flex flex-wrap gap-2">
