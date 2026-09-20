@@ -1,4 +1,5 @@
 import { Nav } from "@/components/layout/Nav";
+import { AncoraHash } from "@/components/layout/AncoraHash";
 import { Hero } from "@/components/layout/Hero";
 import { Historia } from "@/components/sections/Historia";
 import { Informacoes } from "@/components/sections/Informacoes";
@@ -11,6 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 export default function Home() {
   return (
     <>
+      <AncoraHash />
       <Nav />
       <main>
         <Hero />
